@@ -1,4 +1,7 @@
 # Liste d'épics
+
+***
+
 ## Gestionnaire de joueurs
 ### Informations
 Rédiger par : Ciamala Kombe Greg

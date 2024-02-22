@@ -14,6 +14,18 @@ Le client aimerait avoir un outil pour facilité la gestion des joueurs (et autr
 ```
 1. Afficher un tableaux avec la liste des joueurs + entraineur.
 2. Trier le tableau sur chaque colonnes
+3. Pouvoir interagir (clique) avec les profils
+```
+
+`Informations visé d'un joueur`
+> En tant que client, j'aimerai pouvoir afficher toutes les informations lié aux joueurs en cliquant sur son profil dans la liste d'affichage.
+
+```
+1. Afficher des informations physiologiques
+2. Afficher différentes statistiques lié aux postes, prestations,...
+3. Afficher statistiques sur plusieurs formes (texte, graphe, etc.)
+4. Pouvoir filtrer les statistiques (sur une période, dans quel championnat, etc.)
+5. Afficher les données général du joueurs (Adresse, téléphone, mail, nationalité, etc.)
 ```
 
 `Tests physiologiques`
@@ -35,7 +47,7 @@ Le client aimerait avoir un outil pour facilité la gestion des joueurs (et autr
 3. Pouvoir accepter les tests et ainsi rajouter le joueur à la liste d'affichage principale
 ```
 
-`Informations des joueurs`
+`Informations à modifier`
 > En tant que client, j'aimerai pouvoir modifié les données lié aux joueurs (et autres si nécessaires).
 
 ```
@@ -55,7 +67,7 @@ Le client aimerait avoir un outil pour facilité la gestion des joueurs (et autr
 |En prêt|Joueur non-présent dans le cadre du club pour le moment|
 
 `Informations des joueurs`
-> En tant que client, j'aimerai pouvoir modifié les données lié aux joueurs (et autres si nécessaires).
+> En tant que client, j'aimerai pouvoir modifié les données lié aux joueurs (et autres si nécessaires) via l'interface des profils.
 
 ```
 1. Modifier toutes informations physiologique (âge, poids, tailles, etc.)

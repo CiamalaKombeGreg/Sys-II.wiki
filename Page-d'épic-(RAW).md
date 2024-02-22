@@ -16,8 +16,8 @@ Le client aimerait avoir un outil pour facilité la gestion des joueurs (et autr
 2. Trier le tableau sur chaque colonnes
 ```
 
-`Informations des joueurs`
-> En tant que client, j'aimerai pouvoir modifié les données lié aux joueurs (et autres si nécessaires).
+`Tableau d'attente`
+> En tant que client, j'aimerai avoir sur le côté, un tableau similaire avec l'affichage mais ce dernier ne sert qu'à retirer ou accepter les joueurs ayant passer les tests physiologiques.
 
 ```
 1. Modifier toutes informations physiologique (âge, poids, tailles, etc.)

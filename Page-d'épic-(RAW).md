@@ -41,5 +41,12 @@ Le client aimerait avoir un outil pour facilité la gestion des joueurs (et autr
 ```
 1. Modifier toutes informations physiologique (âge, poids, tailles, etc.)
 2. Modifier toutes informations statistiques (Buts par match, passes total, nombre de match joué, postes, etc.)
-3. Modifier le status (Disponible - Indisponible - Révision - Blessé - En prêt)
+3. Modifier le status
+|Status|Description|
+|:-----|:---------:|
+|Disponible|Prêt à jouer les matchs|
+|Indisponible|Aucune interactions possible pour le moments|
+|Blessé|Blessures présentes, restrictions sur les matchs pouvant être jouer en fonction du type de blessure|
+|Révision|Tests nécessaires ou en cours, on peut le définir comme disponible si nécessaire|
+|En prêt|Joueur non-présent dans le cadre du club pour le moment|
 ```

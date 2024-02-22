@@ -41,7 +41,9 @@ Le client aimerait avoir un outil pour facilité la gestion des joueurs (et autr
 ```
 1. Modifier toutes informations physiologique (âge, poids, tailles, etc.)
 2. Modifier toutes informations statistiques (Buts par match, passes total, nombre de match joué, postes, etc.)
-3. Modifier le status du joueur (voir les status ci-dessous)
+3. Pouvoir retirer un joueur de la liste d'affichage (Remit dans attente ou effacer complètement)
+4. Modifier le status du joueur (voir les status ci-dessous)
+5. Un système de confirmation pour toute actions (modifications ou suppressions)
 ```
 
 |Status|Description|
@@ -51,3 +53,12 @@ Le client aimerait avoir un outil pour facilité la gestion des joueurs (et autr
 |Blessé|Blessures présentes, restrictions sur les matchs pouvant être jouer en fonction du type de blessure|
 |Révision|Tests nécessaires ou en cours, on peut le définir comme disponible si nécessaire|
 |En prêt|Joueur non-présent dans le cadre du club pour le moment|
+
+`Informations des joueurs`
+> En tant que client, j'aimerai pouvoir modifié les données lié aux joueurs (et autres si nécessaires).
+
+```
+1. Modifier toutes informations physiologique (âge, poids, tailles, etc.)
+2. Modifier toutes informations statistiques (Buts par match, passes total, nombre de match joué, postes, etc.)
+3. Modifier le status du joueur (voir les status ci-dessous)
+```

@@ -19,8 +19,6 @@ Le client aimerait avoir un outil pour facilité la gestion des joueurs (et autr
 2. Trier le tableau sur chaque colonnes
 ```
 
-***
-
 `Informations des joueurs`
 > En tant que client, j'aimerai pouvoir modifié les données lié aux joueurs (et autres si nécessaires).
 

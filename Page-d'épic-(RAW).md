@@ -9,7 +9,7 @@ Le client aimerait avoir un outil pour facilité la gestion des joueurs (et autr
 
 ### User stories
 `Tableau d'affichage`
-> En tant que client, j'aimerai pouvoir afficher dans un tableau la liste des joueurs du club, l'entraineur ainsi que leurs status.
+> En tant que client, j'aimerai pouvoir afficher dans un tableau la liste des joueurs du club, l'entraineur ainsi que leurs status afin de pouvoir rapidement m'informer sur eux.
 
 ```
 1. Afficher un tableaux avec la liste des joueurs + entraineur.
@@ -18,7 +18,7 @@ Le client aimerait avoir un outil pour facilité la gestion des joueurs (et autr
 ```
 
 `Informations visé d'un joueur`
-> En tant que client, j'aimerai pouvoir afficher toutes les informations lié aux joueurs en cliquant sur son profil dans la liste d'affichage.
+> En tant que client, j'aimerai pouvoir afficher toutes les informations lié aux joueurs en cliquant sur son profil dans la liste d'affichage afin de pouvoir analysé ses données plus en profondeurs.
 
 ```
 1. Afficher des informations physiologiques

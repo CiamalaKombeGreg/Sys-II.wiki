@@ -8,7 +8,7 @@ Rajouter le : 22/02/2024
 Le client aimerait avoir un outil pour facilité la gestion des joueurs (et autres) du club, on parle ici par exemple d'un accès à toutes informations qui aurait une importance pour le club. On doit pouvoir modifier, afficher et planifier les cadres lié aux joueurs ainsi qu'attribuer des status en fonction des circonstances.
 
 ### User stories
-`Tableaux d'affichage`
+`Tableau d'affichage`
 > En tant que client, j'aimerai pouvoir afficher dans un tableau la liste des joueurs du club, l'entraineur ainsi que leurs status.
 
 ```
@@ -16,13 +16,23 @@ Le client aimerait avoir un outil pour facilité la gestion des joueurs (et autr
 2. Trier le tableau sur chaque colonnes
 ```
 
+`Tests physiologiques`
+> En tant que client, j'aimerai pouvoir rajouter des joueurs aux gestionnaires via à des tests physiologiques.
+
+```
+1. Lancer des tests physiologiques
+2. Rajouter les informations général du joueur qui passe les tests
+3. Mécanisme pour tester les capacités physiques du joueurs
+4. Pouvoir indiquer des données supplémentaire sur les demandes du joueurs (salaires, postes de jeu, Régime alimentaire, etc.)
+```
+
 `Tableau d'attente`
 > En tant que client, j'aimerai avoir sur le côté, un tableau similaire avec l'affichage mais ce dernier ne sert qu'à retirer ou accepter les joueurs ayant passer les tests physiologiques.
 
 ```
-1. Modifier toutes informations physiologique (âge, poids, tailles, etc.)
-2. Modifier toutes informations statistiques (Buts par match, passes total, nombre de match joué, postes, etc.)
-3. Modifier le status (Disponible - Indisponible - Révision - Blessé - En prêt)
+1. Afficher la liste des joueurs ayant passer les tests physiologiques (voir US ci-dessus)
+2. Pouvoir refuser les tests et retirer le passage du joueur de la liste
+3. Pouvoir accepter les tests et ainsi rajouter le joueur à la liste d'affichage principale
 ```
 
 `Informations des joueurs`

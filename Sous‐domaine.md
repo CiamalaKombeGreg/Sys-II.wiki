@@ -9,5 +9,5 @@ docker run "\"\
 docker exec -it dns /bin/bash\
 (ne pas oublié de rajouter nano)\
 docker exec -it dns apt update\
-docker exec -it dns apt install nano\
+docker exec -it dns apt install nano
 

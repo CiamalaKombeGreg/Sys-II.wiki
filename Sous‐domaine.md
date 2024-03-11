@@ -7,7 +7,9 @@ docker run "\"\
         internetsystemsconsortium/bind9:9.18
 ## pour entré dans le conteneur
 docker exec -it dns /bin/bash\
-(ne pas oublié de rajouter nano)\
-docker exec -it dns apt update\
-docker exec -it dns apt install nano
+(ne pas oublir de rajouter nano)\
+apt update\
+apt install nano\
+(ne pas oublier de rajouter dig)\
+apt install dig
 

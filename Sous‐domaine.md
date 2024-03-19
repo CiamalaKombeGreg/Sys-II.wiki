@@ -13,6 +13,7 @@ Mais ce cela nous renverras un conteneur sans configuration de son fichier .zone
 
 On pourrait directement les établir directement dans le conteneur, on a ici choisi de "bind" avec des fichiers externe au conteneur : 
 - Fichier named.conf
+
 `options {
     directory "/var/cache/bind";
     version "not currently available";
@@ -34,6 +35,7 @@ zone "2TL1-7.ephec-ti.be" IN {
 };`
 
 -Fichier de zone
+
 `$TTL 86400
 @   IN  SOA ns1.ephec-ti.be. admin.ephec-ti.be. (
             2024031110      ; Serial

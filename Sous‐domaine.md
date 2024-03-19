@@ -4,7 +4,7 @@
 
 La commande de base pour arrive à un résultat rapide et lancer un conteneur docker :
 `docker run "\"\
-		`-d "\"\
+		-d "\"\
         --name=dns "\"\
         -p 53:53/udp "\"\
         -p 53:53/tcp "\"\

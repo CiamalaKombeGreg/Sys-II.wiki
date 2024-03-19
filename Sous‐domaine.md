@@ -44,6 +44,7 @@ On peut ensuite créer une image pour retenir la configuration si nécessaire :
 `docker container commit <nom-container> <nom-image>`
 
 Il nous faudra maintenant délégué la zone de notre vps pour pouvoir y avoir accès depuis l'extérieur : 
+
 `l1-7    IN    NS    ns.l1-7.ephec-ti.be.`
 
 `ns.l1-7 IN    A     1.2.3.4`

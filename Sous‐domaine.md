@@ -34,7 +34,7 @@ Nous mettons les fichiers dans un dossier communs où nous allons lancer une nou
 
 
 ## pour entré dans le conteneur
-docker exec -it dns /bin/bash\
+docker exec -it /dns /bin/bash
 * apt update
 * apt install nano
 * apt install dig

@@ -39,3 +39,4 @@ docker exec -it /dns /bin/bash
 * apt install nano
 * apt install dig
 
+

@@ -49,5 +49,6 @@ Il nous faudra maintenant délégué la zone de notre vps pour pouvoir y avoir a
 
 `ns.l1-7 IN    A     1.2.3.4`
 
+# Étape 2: Sécurisation DNSSEC
 
 

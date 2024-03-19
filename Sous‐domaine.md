@@ -14,44 +14,10 @@ Mais ce cela nous renverras un conteneur sans configuration de son fichier .zone
 
 On pourrait directement les établir directement dans le conteneur, on a ici choisi de "bind" avec des fichiers externe au conteneur : 
 -Fichier "named.conf": 
-`options {\
-    directory "/var/cache/bind";\
-    version "not currently available";\
-    allow-query{\
-        any;\
-    };\
-    allow-query-cache{\
-        none;\
-    };\
-    recursion no;\
-};\
-\
-zone "2TL1-7.ephec-ti.be" IN {\
-    type master;\
-    file "/etc/bind/2TL1-7.zone";\
-    allow-transfer{\
-        none;\
-    };\
-};`
+![image](https://github.com/CiamalaKombeGreg/Sys-II/assets/92528653/47c249fe-85b0-4fc2-ba33-e4d419a80435)
 
 -Fichier ".zone": 
-`$TTL 86400\
-@   IN  SOA ns1.ephec-ti.be. admin.ephec-ti.be. (\
-            2024031110      ; Serial\
-            3600            ; Refresh\
-            1800            ; Retry\
-            604800          ; Expire\
-            86400 )         ; Minimum TTL\
-\
-; Définition des serveurs de noms\
-@   IN  NS  ns1.ephec-ti.be.\
-    IN  NS  ns.lx-y.ephec-ti.be.\
-\
-; Définition des enregistrements A\
-@       IN  A   192.168.1.1\
-www     IN  A   192.168.1.2\
-mail    IN  A   192.168.1.3\
-ns.lx-y IN  A   1.2.3.4`
+![image](https://github.com/CiamalaKombeGreg/Sys-II/assets/92528653/d3dfe01e-0a4b-446d-9ee9-6800428062b2)
 
 ## pour entré dans le conteneur
 docker exec -it dns /bin/bash\

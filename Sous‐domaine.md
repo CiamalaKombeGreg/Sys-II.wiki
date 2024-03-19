@@ -21,6 +21,18 @@ On pourrait directement les établir directement dans le conteneur, on a ici cho
 
 ![image](https://github.com/CiamalaKombeGreg/Sys-II/assets/92528653/d3dfe01e-0a4b-446d-9ee9-6800428062b2)
 
+Nous mettons les fichiers dans un dossier communs où nous allons lancer une nouvelle commande pour créer le conteneur avec ces fichiers: 
+`docker run \
+      -d \
+      --name=dns \
+      -p 53:53/udp \
+      -p 53:53/tcp \
+      --mount type=bind,source=<host directory>/named.conf,target=/etc/bind/named.conf \
+      --mount type=bind,source=<hostdirectory>/<zonefile>.zone,target=/etc/bind/<zonefile>.zone \
+      internetsystemsconsortium/bind9:9.18
+      named -g -u bind`
+
+
 ## pour entré dans le conteneur
 docker exec -it dns /bin/bash\
 (ne pas oublir de rajouter nano)\

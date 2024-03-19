@@ -9,6 +9,7 @@ La commande de base pour arrive à un résultat rapide et lancer un conteneur do
         -p 53:53/udp "\"\
         -p 53:53/tcp "\"\
         internetsystemsconsortium/bind9:9.18`
+
 Mais ce cela nous renverras un conteneur sans configuration de son fichier .zone et .conf
 
 On pourrait directement les établir directement dans le conteneur, on a ici choisi de "bind" avec des fichiers externe au conteneur : 
@@ -32,11 +33,11 @@ zone "2TL1-7.ephec-ti.be" IN {
     allow-transfer{
         none;
     };
-};`
+};
 
 -Fichier de zone
 
-`$TTL 86400
+$TTL 86400
 @   IN  SOA ns1.ephec-ti.be. admin.ephec-ti.be. (
             2024031110      ; Serial
             3600            ; Refresh

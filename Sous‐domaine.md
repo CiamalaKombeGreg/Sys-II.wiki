@@ -13,10 +13,12 @@ La commande de base pour arrive à un résultat rapide et lancer un conteneur do
 Mais ce cela nous renverras un conteneur sans configuration de son fichier .zone et .conf
 
 On pourrait directement les établir directement dans le conteneur, on a ici choisi de "bind" avec des fichiers externe au conteneur : 
--Fichier "named.conf": 
+-Fichier "named.conf":
+
 ![image](https://github.com/CiamalaKombeGreg/Sys-II/assets/92528653/47c249fe-85b0-4fc2-ba33-e4d419a80435)
 
--Fichier ".zone": 
+-Fichier ".zone":
+
 ![image](https://github.com/CiamalaKombeGreg/Sys-II/assets/92528653/d3dfe01e-0a4b-446d-9ee9-6800428062b2)
 
 ## pour entré dans le conteneur

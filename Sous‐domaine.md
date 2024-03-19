@@ -33,7 +33,7 @@ zone "2TL1-7.ephec-ti.be" IN {
     allow-transfer{
         none;
     };
-};
+};`
 
 -Fichier de zone
 
@@ -53,7 +53,7 @@ $TTL 86400
 @       IN  A   192.168.1.1
 www     IN  A   192.168.1.2
 mail    IN  A   192.168.1.3
-ns.lx-y IN  A   1.2.3.4`
+ns.lx-y IN  A   1.2.3.4
 
 ## pour entré dans le conteneur
 docker exec -it dns /bin/bash\

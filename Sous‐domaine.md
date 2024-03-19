@@ -35,9 +35,10 @@ Nous mettons les fichiers dans un dossier communs où nous allons lancer une nou
 
 ## pour entré dans le conteneur
 docker exec -it dns /bin/bash\
-(ne pas oublier de rajouter nano)\
-apt update\
-apt install nano\
-(ne pas oublier de rajouter dig)\
-apt install dig
+
+* (ne pas oublier de rajouter nano)\
+* apt update\
+* apt install nano\
+* (ne pas oublier de rajouter dig)\
+* apt install dig
 

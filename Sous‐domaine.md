@@ -34,6 +34,25 @@ zone "2TL1-7.ephec-ti.be" IN {\
     };\
 };`
 
+-Fichier ".zone": 
+`$TTL 86400\
+@   IN  SOA ns1.ephec-ti.be. admin.ephec-ti.be. (\
+            2024031110      ; Serial\
+            3600            ; Refresh\
+            1800            ; Retry\
+            604800          ; Expire\
+            86400 )         ; Minimum TTL\
+\
+; Définition des serveurs de noms\
+@   IN  NS  ns1.ephec-ti.be.\
+    IN  NS  ns.lx-y.ephec-ti.be.\
+\
+; Définition des enregistrements A\
+@       IN  A   192.168.1.1\
+www     IN  A   192.168.1.2\
+mail    IN  A   192.168.1.3\
+ns.lx-y IN  A   1.2.3.4`
+
 ## pour entré dans le conteneur
 docker exec -it dns /bin/bash\
 (ne pas oublir de rajouter nano)\

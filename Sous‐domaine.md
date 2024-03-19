@@ -19,10 +19,10 @@ On pourrait directement les établir directement dans le conteneur, on a ici cho
     directory "/var/cache/bind";
     version "not currently available";
     allow-query{
-        `any;
+        any;
     };
     allow-query-cache{
-        `none;
+        none;
     };
     recursion no;
 };

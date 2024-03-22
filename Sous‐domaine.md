@@ -20,7 +20,7 @@ On pourrait les établir directement dans le conteneur, on a ici choisi de "bind
 
 -Fichier ".zone":
 
-![image](https://github.com/CiamalaKombeGreg/Sys-II/assets/92528653/58321bb0-db8c-4da6-bed4-53f0810a5abf)
+![image](https://github.com/CiamalaKombeGreg/Sys-II/assets/92528653/38db51b5-0e22-429c-b92f-8078ae648fca)
 
 Nous mettons les fichiers dans un dossier communs où nous allons lancer une nouvelle commande pour créer le conteneur avec ces fichiers: 
 `docker run \

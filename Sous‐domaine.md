@@ -60,3 +60,13 @@ Cela nous permettra de stocké les signature dans un fichier l1-7.signed.
 `dnssec-policy default;`
 
 Ce dernier va activer le DNSSEC avec ses paramètres par défaut.
+
+Il se peut qu'il y est un problème dans la génération des fichiers, cela est notre cas, nous allons donc mettre le fichier **.zone** dans un sous-dossier : 
+
+`/etc/bind/l1-7/l1-7.zone`
+
+Il faut aussi donner les permission d'écriture au processus bind via à la commande **chmod**.
+
+Le retour du resource record DS est : 
+
+> l1-7.ephec-ti.be. IN DS 5448 13 2 06412BBA87E014189428675B62E28D16CA01B7CBF888785373801AB5C80C8E78

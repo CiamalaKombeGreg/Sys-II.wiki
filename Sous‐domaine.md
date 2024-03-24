@@ -70,3 +70,5 @@ Il faut aussi donner les permission d'écriture au processus bind via à la comm
 Le retour du resource record DS est : 
 
 > l1-7.ephec-ti.be. IN DS 5448 13 2 06412BBA87E014189428675B62E28D16CA01B7CBF888785373801AB5C80C8E78
+
+![image](https://github.com/CiamalaKombeGreg/Sys-II/assets/92528653/3ad09f8e-59f0-4248-a3c5-cf08bd2c659e)

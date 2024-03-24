@@ -1,1 +1,1 @@
-# Étape 1: Sécurisation DNSSEC
+# Étape 1: Configuration de base

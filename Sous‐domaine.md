@@ -60,4 +60,3 @@ Cela nous permettra de stocké les signature dans un fichier l1-7.signed.
 `dnssec-policy default;`
 
 Ce dernier va activer le DNSSEC avec ses paramètres par défaut.
-

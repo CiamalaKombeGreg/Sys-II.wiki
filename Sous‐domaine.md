@@ -51,7 +51,7 @@ Il nous faudra maintenant délégué la zone de notre vps pour pouvoir y avoir a
 
 # Étape 2: Sécurisation DNSSEC
 
-On rajoute les ligne pour activer le DNSSEC : 
+On rajoute les lignes pour activer le DNSSEC : 
 
 `inline-signing yes;`
 

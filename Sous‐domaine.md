@@ -61,12 +61,3 @@ Cela nous permettra de stocké les signature dans un fichier l1-7.signed.
 
 Ce dernier va activer le DNSSEC avec ses paramètres par défaut.
 
-En cherchant dans le dossier de travail Bind, on peut retrouver les fichiers correspondant : 
-
-![image](https://github.com/CiamalaKombeGreg/Sys-II/assets/92528653/c4335a23-470b-4a00-b7c8-061ef2ead78b)
-
-La clé KSK (donc Key signing key) est ici dans le fichier de la deuxième ligne, le RR DS renvoyer est : 
-
-> l1-7.ephec-ti.be. IN DS 14162 13 2 02411F3FB8910A09BD489AB75D7D4BE80665284AA255D5CD42BF755B13611C37
-
-##

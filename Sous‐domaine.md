@@ -67,4 +67,4 @@ En cherchant dans le dossier de travail Bind, on peut retrouver les fichiers cor
 
 La clé KSK (donc privée) est ici dans le fichier de la deuxième ligne, le RR DS renvoyer est : 
 
-l1-7.ephec-ti.be. IN DS 14162 13 2 02411F3FB8910A09BD489AB75D7D4BE80665284AA255D5CD42BF755B13611C37
+> l1-7.ephec-ti.be. IN DS 14162 13 2 02411F3FB8910A09BD489AB75D7D4BE80665284AA255D5CD42BF755B13611C37

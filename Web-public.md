@@ -9,6 +9,7 @@
 3. Création du dossier www et blog dans le dossier html
    ![Capture](https://github.com/CiamalaKombeGreg/Sys-II/assets/115943634/88fd2681-4285-4901-9f90-e47603da7a72)
 
-4. Ajout de fichier html dans les dossiers www et blog
+4. Ajout de fichiers html dans les dossiers www et blog avec un code pour tester l'affichage
+   ![Capture](https://github.com/CiamalaKombeGreg/Sys-II/assets/115943634/e1c414fc-9dec-4400-a458-81db98f9f751)
 
 

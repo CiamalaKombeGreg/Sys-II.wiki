@@ -1,6 +1,10 @@
 # Mise en place des pages web
 
-1. Création d'un dossier web et ajout d'un fichier nginx.conf et d'un dossier html
+1. Etape 1
+ * Création d'un dossier web
+ * Création d'un container docker nginx
+ * ajout d'un fichier nginx.conf dans le dossier avec 
+ * d'un dossier html
    ![Capture](https://github.com/CiamalaKombeGreg/Sys-II/assets/115943634/051c836f-cc8b-4c43-baed-f26490efb3af)
 
 2. Ajout de la config web dans le fichier nginx.conf

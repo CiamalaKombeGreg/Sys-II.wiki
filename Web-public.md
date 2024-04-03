@@ -19,11 +19,17 @@
 ## Etape 2 database
 
 * Création du dossier db
+* Création d'un finchier woodytoys.sql 
+* Exécution création de la DB avec ses données grâce à la commande mysql -h 172.17.0.4 -u root -p mypass < woodytoys.sql
 * Lancement d'un container MariaDB
 * Accès à la MariaDb avec mysql -h 172.17.0.4 -u root -p
 * Commande "use woodytoys" pour accéder à la db woodytoys
 * Commande "show tables;" pour voir les tables
 * Commande pour voir les données "select * from products"
 
+### Code DB dans woodytoys.sql
+![Capture](https://github.com/CiamalaKombeGreg/Sys-II/assets/115943634/d0f95c2b-02e8-44f4-9d81-34a28596c3f6)
+
+### MariaDB
 ![Capture](https://github.com/CiamalaKombeGreg/Sys-II/assets/115943634/355d3558-5503-4894-aea3-d80195112a05)
 

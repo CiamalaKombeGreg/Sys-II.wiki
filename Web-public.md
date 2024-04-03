@@ -23,7 +23,7 @@
 * Accès à la MariaDb avec mysql -h 172.17.0.4 -u root -p
 * Commande "use woodytoys" pour accéder à la db woodytoys
 * Commande "show tables;" pour voir les tables
+* Commande pour voir les données "select * from products"
 
-
-
+![Capture](https://github.com/CiamalaKombeGreg/Sys-II/assets/115943634/355d3558-5503-4894-aea3-d80195112a05)
 

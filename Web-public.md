@@ -1,1 +1,14 @@
-# Étape 1: Configuration de base
+# Mise en place des pages web
+
+1. Création d'un dossier web et ajout d'un fichier nginx.conf et d'un dossier html
+   ![Capture](https://github.com/CiamalaKombeGreg/Sys-II/assets/115943634/051c836f-cc8b-4c43-baed-f26490efb3af)
+
+2. Ajout de la config web dans le fichier nginx.conf
+   ![nginxconf](https://github.com/CiamalaKombeGreg/Sys-II/assets/115943634/4be4e12e-7757-46ed-99a2-8f5de6f14857)
+
+3. Création du dossier www et blog dans le dossier html
+   ![Capture](https://github.com/CiamalaKombeGreg/Sys-II/assets/115943634/88fd2681-4285-4901-9f90-e47603da7a72)
+
+4. Ajout de fichier html dans les dossiers www et blog
+
+

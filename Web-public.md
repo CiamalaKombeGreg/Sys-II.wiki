@@ -7,12 +7,13 @@
  * Création du dossier www et blog dans le dossier html
  * Ajout de fichiers html dans les dossiers www et blog avec un code pour tester l'affichage
 
-## config web/nginx.conf
+### config /web/nginx.conf
    ![nginxconf](https://github.com/CiamalaKombeGreg/Sys-II/assets/115943634/4be4e12e-7757-46ed-99a2-8f5de6f14857)
 
-   ![Capture](https://github.com/CiamalaKombeGreg/Sys-II/assets/115943634/88fd2681-4285-4901-9f90-e47603da7a72)
+### config /etc/nginx/nginx.conf
+![Capture](https://github.com/CiamalaKombeGreg/Sys-II/assets/115943634/35bc0f9d-3d3f-4f01-944a-8ad7456d7ab9)
 
-4. 
+### code html
    ![Capture](https://github.com/CiamalaKombeGreg/Sys-II/assets/115943634/e1c414fc-9dec-4400-a458-81db98f9f751)
 
 

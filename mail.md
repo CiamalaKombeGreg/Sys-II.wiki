@@ -1,6 +1,6 @@
 ## Commande pour gérer les utilisateurs
 
-* docker exec -it mail setup email add user@l1-2_7.ephec-ti.be     création d'un utilisateur
+* `docker exec -it mail setup email add user@l1-2_7.ephec-ti.be`     création d'un utilisateur
 * docker exec -it mail setup alias add postmaster@l1-7.ephec-ti.be user@l1-7.ephec-ti.be     rajout d'un alias sur un utilisateur
 
 ## sécurisation mail

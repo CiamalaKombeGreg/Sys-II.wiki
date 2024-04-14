@@ -14,5 +14,5 @@
 
 * `https://mxtoolbox.com/` pour tester le MX de votre fichier de zone et le DMARC
 * `https://dkimvalidator.com/` pour tester 'DKIM'
-* `thunderbird (logiciel)` pour vérifier si le server mail fonctionne, si vos comptes utilisateurs sont opérationnelles et si l'échange de mail fonctionne bien avec tout le monde
+* `thunderbird (logiciel)` pour vérifier si le server mail fonctionne, si vos comptes utilisateurs sont opérationnelles et si l'échange de mail fonctionne bien avec tout le monde (si vous voulez rester en ligne de commande utiliser `mutt` ou `telnet`)
 

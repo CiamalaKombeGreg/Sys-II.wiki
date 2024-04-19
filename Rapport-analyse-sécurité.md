@@ -80,14 +80,14 @@ Bien sûr, voici comment adapter les contre-mesures en fonction des risques iden
 ### 3.Contre-mesures :
 
 #3.1 **Personnes :**
-   - Former le personnel à reconnaître et à réagir aux risques les plus critiques, tels que la perte physique du VPS et les vulnérabilités du serveur de messagerie, en mettant l'accent sur les procédures d'urgence et les meilleures pratiques de sécurité.
+   - Former les utilisateurs  du vps à reconnaître et à réagir aux risques les plus critiques, tels que la perte physique du VPS et les vulnérabilités du serveur de messagerie, en insistant sur les procédures d'urgence et les meilleures pratiques de sécurité.
 
 #3.2 **Éléments physiques :**
-   - Mettre en œuvre des politiques strictes de contrôle d'accès physique aux locaux où se trouvent les serveurs et autres équipements, en limitant l'accès aux personnes autorisées uniquement pour prévenir les risques de perte physique du VPS.
+   - faire en sorte que l'endroit ou est hébergé le vps soit un lieu sécurisé tel que chez OVH où est logé notre server.
 
 #3.3 **Éléments informatiques :**
-   - Pour contrer les attaques par injection SQL sur la base de données, mettre en place des contrôles d'entrée stricts et des requêtes paramétrées pour prévenir l'exploitation de vulnérabilités.
+   - Pour contrer les attaques par injection SQL sur la base de données, désactiver l'utilisateur root et mettre en place un système d'utilisateurs avec des privilèges strictes.
    - En réponse aux attaques DDoS sur le serveur Web, investir dans un service anti-DDoS ou un CDN pour atténuer les attaques et maintenir la disponibilité des services.
    - Pour contrer les vulnérabilités du logiciel Nginx, mettre en place des processus de mise à jour réguliers et surveiller activement la sécurité du logiciel.
    - Pour contrer les vulnérabilités du serveur DNS, maintenir une politique stricte de mise à jour du logiciel et configurer le DNS de manière sécurisée pour éviter les attaques telles que le cache poisoning et l'id spoofing.
-   - Pour contrer le mail spoofing et la compromission du serveur de messagerie, mettre en œuvre des mécanismes de protection tels que SPF, DKIM et DMARC, et surveiller activement les activités suspectes sur le serveur de messagerie.
+   - Pour contrer le mail spoofing et le détournement du serveur de messagerie, instaurer des mécanismes de protection tels que SPF, DKIM et DMARC, et surveiller régulièrement les activités suspectes sur le serveur de messagerie grâce au logs.

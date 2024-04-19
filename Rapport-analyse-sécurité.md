@@ -43,12 +43,16 @@ Les images utilisées pour les conteneurs sont toutes les dernières versions di
 ## 2.3 **Derniers rapports de sécurité des images :**
 
    - Nginx: [Rapport de sécurité](https://snyk.io/test/docker/nginx)
-   - Serveur de messagerie: [Rapport de sécurité](https://docker-mailserver.github.io/docker- mailserver/latest/config/security/understanding-the-ports/)
+   - Serveur de messagerie: [Rapport de sécurité](https://docker-mailserver.github.io/docker-mailserver/latest/config/security/understanding-the-ports/)
    - PHP: [Rapport de sécurité](https://snyk.io/test/docker/php)
    - MariaDB: [Rapport de sécurité](https://snyk.io/test/docker/mariadb)
 
 
 ## 2.4 **Potentielle faille de sécurité dans l'infrastructure**
 
-...
+  - Pour l’instant notre vps est bien protégé mais il est encore à plusieurs éléments. Il peu se faire DDOS par exemple (Déni de service), par exemple et dans ce cas toute l’infrastructure chuterais. Comme tout ne tiens que sur un vps, en cas de problème chez ovh tout pourrait être perdu en une fois.
+
+   - Ensuite si par erreurs nous laissons des failles dans notre page web permettant par exemple à quelqu’un d’injecter du code malicieux il pourrait récupérer des données sensibles d’utilisateurs par exemple ou bien même accéder au donné de la base de données .
+
+    - Un autre potentiel problème c’est qu’il n’y a aucun cryptage des données se trouvant dans Mariadb ne permettant pas de protéger les datas en case de voles. De Plus, les mots de passe et noms d'utilisateur pour la base de données sont malheureusement en clair dans le fichier .env, ce qui représente un risque de sécurité.
 

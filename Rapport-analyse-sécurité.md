@@ -29,7 +29,16 @@ Les images utilisées pour les conteneurs sont toutes les dernières versions di
 
 ## 2.2 **Configurations de sécurité :**
 
-...
+   - Pour la base de données, un sous-réseau distinct a été créé pour que seul le serveur PHP puisse y accéder, empêchant ainsi Nginx d'y accéder directement. De plus, l'utilisateur root de la base de données est désactivé, et le nouvel utilisateur woodytoys n'a accès à la base de données qu'en lecture seule.
+   
+   - Pour la partie web, toutes les requêtes sur le port 80 sont redirigées vers le port 443 pour garantir une connexion sécurisée via HTTPS. Le site web est certifié HTTPS grâce à Let's Encrypt, certifiant également le nom de domaine.
+   
+   - Pour le serveur DNS, DNSSEC (cryptographie asymétrique) a été mis en place pour renforcer la sécurité des résolutions DNS.
+   
+   - Pour le VPS, un pare-feu a été configuré, le mot de passe pour se connecter a été désactivé, Fail2Ban a été installé comme mesure de prévention des attaques par force brute, et l'authentification par clé RSA a été mise en place pour SSH. De plus, l'utilisateur root a été désactivé et de nouveaux utilisateurs ont été créés.
+   
+   - Pour le serveur de messagerie, SpamAssassin a été activé, Let's Encrypt a été configuré dans le fichier .env, et des signatures DKIM, SPF et DMARC ont été mises en place dans le DNS. Des journaux ont été activés pour tous les services.
+
 
 ## 2.3 **Derniers rapports de sécurité des images :**
 

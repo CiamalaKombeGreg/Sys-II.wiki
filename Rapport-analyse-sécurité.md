@@ -1,6 +1,6 @@
-1. **Identification des biens à protéger :**
+# 1. **Identification des biens à protéger :**
 
-   1.1 **Serveur VPS :**
+   ## 1.1 **Serveur VPS :**
    
    Le serveur VPS constitue l'infrastructure principale hébergeant tous les conteneurs Docker. Il est impératif de garantir sa sécurité contre tout accès non autorisé.
 

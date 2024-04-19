@@ -4,7 +4,7 @@
    
    Le serveur VPS constitue l'infrastructure principale hébergeant tous les conteneurs Docker. Il est impératif de garantir sa sécurité contre tout accès non autorisé.
 
-   1.2 **Conteneurs Docker :**
+   ## 1.2 **Conteneurs Docker :**
    
    Chaque conteneur Docker représente un bien à protéger :
    
@@ -14,21 +14,21 @@
    - **Base de données (DB) :** Stockant des données sensibles.
    - **Serveur PHP :** Exécutant des applications web dynamiques.
    
-   1.3 **Données :**
+   ## 1.3 **Données :**
    
    Les données stockées dans la base de données ainsi que les e-mails et les informations de configuration du serveur de messagerie sont des biens critiques à protéger.
 
-   1.4 **Réseaux Docker :**
+   ## 1.4 **Réseaux Docker :**
    
    Les réseaux Docker, comme ceux séparant Nginx, PHP et la base de données, doivent être sécurisés pour limiter l'accès non autorisé entre les conteneurs.
 
-2.  **Vulnérabilités et menaces**
+# 2.  **Vulnérabilités et menaces**
 
-    2.1 **Versions des logiciels :**
+    ## 2.1 **Versions des logiciels :**
 
    Les images utilisées pour les conteneurs sont toutes les dernières versions disponibles, ce qui est en soit une bonne pratique de sécurité. Cependant, il est important de notifier que l'image du serveur DNS n'est pas la dernière disponible, ce qui peut présenter des risques de sécurité.
 
-   2.2 **Configurations de sécurité :**
+   ## 2.2 **Configurations de sécurité :**
 
    - Pour la base de données, un sous-réseau distinct a été créé pour que seul le serveur PHP puisse y accéder, empêchant ainsi Nginx d'y accéder directement. De plus, l'utilisateur root de la base de données est désactivé, et le nouvel utilisateur woodytoys n'a accès à la base de données qu'en lecture seule.
    
@@ -40,14 +40,14 @@
    
    - Pour le serveur de messagerie, SpamAssassin a été activé, Let's Encrypt a été configuré dans le fichier .env, et des signatures DKIM, SPF et DMARC ont été mises en place dans le DNS. Des journaux ont été activés pour tous les services.
 
-   2.3 **Derniers rapports de sécurité des images :**
+   ## 2.3 **Derniers rapports de sécurité des images :**
 
    - Nginx: [Rapport de sécurité](https://snyk.io/test/docker/nginx)
    - Serveur de messagerie: [Rapport de sécurité](https://docker-mailserver.github.io/docker-mailserver/latest/config/security/understanding-the-ports/)
    - PHP: [Rapport de sécurité](https://snyk.io/test/docker/php)
    - MariaDB: [Rapport de sécurité](https://snyk.io/test/docker/mariadb)
 
-   2.4 **Potentielle faille de sécurité dans l'infrastructure**
+   ## 2.4 **Potentielle faille de sécurité dans l'infrastructure**
   - Pour l’instant notre vps est bien protégé mais il est encore à plusieurs éléments. Il peu se faire DDOS par exemple (Déni de service), par exemple et dans ce cas toute l’infrastructure chuterais. Comme tout ne tiens que sur un vps, en cas de problème chez ovh tout pourrait être perdu en une fois.
 
    - Ensuite si par erreurs nous laissons des failles dans notre page web permettant par exemple à quelqu’un d’injecter du code malicieux il pourrait récupérer des données sensibles d’utilisateurs par exemple ou bien même accéder au donné de la base de données .

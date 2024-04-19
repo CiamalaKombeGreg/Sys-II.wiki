@@ -21,7 +21,7 @@ Les données stockées dans la base de données ainsi que les e-mails et les inf
 
 ### 1.4 **Réseaux Docker :**
 
-Les réseaux Docker, comme ceux séparant Nginx, PHP et la base de données, doivent être sécurisés pour limiter l'accès non autorisé entre les conteneurs.
+Les réseaux Docker, comme ceux séparant Nginx, PHP et la base de données, doivent être sécurisés pour limiter l'accès non autorisé entre les conteneurs. Il en advient de positionner la base de donner dans une zone réseau non-accessible par le public, certains serveurs devront pour leur cas être positionner dans une DMZ (Zone démilitarisé).
 
 # 2. **Vulnérabilités et menaces**
 

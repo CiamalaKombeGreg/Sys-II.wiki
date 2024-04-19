@@ -50,7 +50,7 @@ Les images utilisées pour les conteneurs sont toutes les dernières versions di
 
 ## 2.4 **Potentielle faille de sécurité dans l'infrastructure**
 
-  - Pour l’instant, notre vps est bien protégé mais il est encore à plusieurs éléments. Il peu se faire DDOS par exemple (Déni de service), par exemple et dans ce cas toute l’infrastructure chuterais. Comme tout ne tiens que sur un vps, en cas de problème chez ovh tout pourrait être perdu en une fois.
+  - Pour l’instant, notre vps est bien protégé mais il y a encore à plusieurs éléments. Il peu être victime faire DDOS par exemple (Déni de service), par exemple et dans ce cas toute l’infrastructure chuterais. Comme tout ne tiens que sur un vps, en cas de problème chez ovh tout pourrait être perdu en une fois.
 
    - Ensuite, si par erreurs nous laissons des failles dans notre page web permettant par exemple à quelqu’un d’injecter du code malicieux il pourrait récupérer des données sensibles d’utilisateurs par exemple en récupérant les cookies.
 

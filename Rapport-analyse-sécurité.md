@@ -62,6 +62,6 @@ Les images utilisées pour les conteneurs sont toutes les dernières versions di
 
 # 3. **Analyse des risque :**
 | En-tête 1 | En-tête 2 | En-tête 3 |
-|---------:|:--------|:--------:|
+|:---------:|:--------:|:--------:|
 |   Centré  |   Centré |  Centré  |
 | Aligné à gauche | Aligné à droite | Centré |

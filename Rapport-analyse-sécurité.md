@@ -63,7 +63,7 @@ Les images utilisées pour les conteneurs sont toutes les dernières versions di
 # 3. **Analyse des risque :**
 | \# | Menace | Probabilité | Impact | Estimation du risque | Contre-mesure |
 |:---------:|:--------:|:--------:|:--------:|:--------:|:--------:|
-| 1 | perte physique du vps| faible| élevé| élevé | redondance du vps dans dans un autre endroit|
+| 1 | perte physique du vps| faible| élevé| élevé | redondance du vps dans d'autre lieu|
 | 2 |Vulnérabilités du serveur de messagerie | Moyenne | Élevé | Élevé | Mises à jour régulières et surveillance de la sécurité |
 | 3 |Attaques par injection SQL sur la base de données | Moyenne | faible( pas de donné sensible) | moyen | Utilisation de requêtes paramétrées et contrôles d'entrée |
 | 4 | Attaques DDoS sur le serveur Web | Faible | Moyen | Moyen | Mise en place d'un CDN ou d'un service anti-DDoS  tel que Cloudflare|

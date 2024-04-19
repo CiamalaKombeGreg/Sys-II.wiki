@@ -69,5 +69,4 @@ Les images utilisées pour les conteneurs sont toutes les dernières versions di
 | 4 | Attaques DDoS sur le serveur Web | Faible | Moyen | Moyen | Mise en place d'un CDN ou d'un service anti-DDoS  tel que Cloudflare|
 | 5 | Vulnérabilités du logiciel Nginx | Faible | Élevé | Moyen | Mises à jour régulières et surveillance de la sécurité |
 | 6 | Vulnérabilités du serveur DNS | Faible | Élevé | Moyen | Mises à jour régulières et configuration sécurisée |
-| 7 | Vulnérabilités du serveur de messagerie | Moyenne | Élevé | Élevé | Mises à jour régulières et surveillance de la sécurité |
-| 8 | Mail Spoofing (faux email) | Moyenne | Élevé | Élevé | Mise en place de SPF, DKIM et DMARC |
+| 7 | Mail Spoofing (faux email) | Moyenne | Élevé | Élevé | Mise en place de SPF, DKIM et DMARC |

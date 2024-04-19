@@ -74,3 +74,20 @@ Voici le tableau réordonné en fonction du niveau de risque, du plus élevé au
 | 5  | Vulnérabilités du logiciel Nginx | Faible | Élevé | Moyen | Mises à jour régulières et surveillance de la sécurité |
 | 6  | Vulnérabilités du serveur DNS | Faible | Élevé | Moyen | Mises à jour régulières et configuration sécurisée |
 | 7  | Mail Spoofing (faux email) | Moyenne | Élevé | Élevé | Mise en place de SPF, DKIM et DMARC |
+
+Bien sûr, voici comment adapter les contre-mesures en fonction des risques identifiés dans le tableau précédent :
+
+### 3.Contre-mesures :
+
+#3.1 **Personnes :**
+   - Former le personnel à reconnaître et à réagir aux risques les plus critiques, tels que la perte physique du VPS et les vulnérabilités du serveur de messagerie, en mettant l'accent sur les procédures d'urgence et les meilleures pratiques de sécurité.
+
+#3.2 **Éléments physiques :**
+   - Mettre en œuvre des politiques strictes de contrôle d'accès physique aux locaux où se trouvent les serveurs et autres équipements, en limitant l'accès aux personnes autorisées uniquement pour prévenir les risques de perte physique du VPS.
+
+#3.3 **Éléments informatiques :**
+   - Pour contrer les attaques par injection SQL sur la base de données, mettre en place des contrôles d'entrée stricts et des requêtes paramétrées pour prévenir l'exploitation de vulnérabilités.
+   - En réponse aux attaques DDoS sur le serveur Web, investir dans un service anti-DDoS ou un CDN pour atténuer les attaques et maintenir la disponibilité des services.
+   - Pour contrer les vulnérabilités du logiciel Nginx, mettre en place des processus de mise à jour réguliers et surveiller activement la sécurité du logiciel.
+   - Pour contrer les vulnérabilités du serveur DNS, maintenir une politique stricte de mise à jour du logiciel et configurer le DNS de manière sécurisée pour éviter les attaques telles que le cache poisoning et l'id spoofing.
+   - Pour contrer le mail spoofing et la compromission du serveur de messagerie, mettre en œuvre des mécanismes de protection tels que SPF, DKIM et DMARC, et surveiller activement les activités suspectes sur le serveur de messagerie.

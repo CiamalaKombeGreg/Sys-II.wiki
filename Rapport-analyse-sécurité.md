@@ -77,17 +77,34 @@ Voici le tableau réordonné en fonction du niveau de risque, du plus élevé au
 
 Bien sûr, voici comment adapter les contre-mesures en fonction des risques identifiés dans le tableau précédent :
 
-### 3.Contre-mesures :
+### 4.Contre-mesures :
 
-#3.1 **Personnes :**
+#4.1 **Personnes :**
    - Former les utilisateurs  du vps à reconnaître et à réagir aux risques les plus critiques, tels que la perte physique du VPS et les vulnérabilités du serveur de messagerie, en insistant sur les procédures d'urgence et les meilleures pratiques de sécurité.
 
-#3.2 **Éléments physiques :**
+#4.2 **Éléments physiques :**
    - faire en sorte que l'endroit ou est hébergé le vps soit un lieu sécurisé tel que chez OVH où est logé notre server.
 
-#3.3 **Éléments informatiques :**
+#4.3 **Éléments informatiques :**
    - Pour contrer les attaques par injection SQL sur la base de données, désactiver l'utilisateur root et mettre en place un système d'utilisateurs avec des privilèges strictes.
    - En réponse aux attaques DDoS sur le serveur Web, investir dans un service anti-DDoS ou un CDN pour atténuer les attaques et maintenir la disponibilité des services.
    - Pour contrer les vulnérabilités du logiciel Nginx, mettre en place des processus de mise à jour réguliers et surveiller activement la sécurité du logiciel.
    - Pour contrer les vulnérabilités du serveur DNS, maintenir une politique stricte de mise à jour du logiciel et configurer le DNS de manière sécurisée pour éviter les attaques telles que le cache poisoning et l'id spoofing.
    - Pour contrer le mail spoofing et le détournement du serveur de messagerie, instaurer des mécanismes de protection tels que SPF, DKIM et DMARC, et surveiller régulièrement les activités suspectes sur le serveur de messagerie grâce au logs.
+
+Bien sûr, voici comment intégrer un processus d'amélioration continue pour assurer la sécurité de l'infrastructure informatique :
+
+### 6. Amélioration continue :
+
+6.1 **Veille technologique :**
+   - faire des recherches régulière sur les potentielles nouvelles menaces et les vulnérabilités découvertes dans les logiciels et les systèmes utilisés.
+   - Suivre les nouveaux patch de sécurité et les recommandations des fournisseurs de logiciels pour appliquer rapidement les mises à jour nécessaires et en cas de problème aller sur des forum de la communauté pour demandé de l'aide.
+
+6.2 **Analyse du fonctionnement quotidien :**
+   - Surveiller régulièrement que toute l'infrastructure est opérationnelle, y compris les logs, les alertes de sécurité et les performances du réseau.
+   - Analyser les incidents de sécurité qui ont lieu dans le monde pour identifier les tendances, les faiblesses et les lacunes dans les contre-mesures existantes.
+
+6.4 **Adaptation des processus et contre-mesures :**
+   - Revoir régulièrement les politiques de sécurité, les procédures et ce que vous avez lors des derniers incidents.
+   - Mettre à jour les configurations de sécurité et les règles de pare-feu.
+   - Effectuer des pentestes régulièrement.

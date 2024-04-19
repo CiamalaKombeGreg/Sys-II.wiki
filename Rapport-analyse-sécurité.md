@@ -42,7 +42,11 @@ Les images utilisées pour les conteneurs sont toutes les dernières versions di
 
 ## 2.3 **Derniers rapports de sécurité des images :**
 
-...
+   - Nginx: [Rapport de sécurité](https://snyk.io/test/docker/nginx)
+   - Serveur de messagerie: [Rapport de sécurité](https://docker-mailserver.github.io/docker- mailserver/latest/config/security/understanding-the-ports/)
+   - PHP: [Rapport de sécurité](https://snyk.io/test/docker/php)
+   - MariaDB: [Rapport de sécurité](https://snyk.io/test/docker/mariadb)
+
 
 ## 2.4 **Potentielle faille de sécurité dans l'infrastructure**
 

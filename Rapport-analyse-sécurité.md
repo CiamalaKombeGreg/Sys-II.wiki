@@ -63,12 +63,14 @@ Les images utilisées pour les conteneurs sont toutes les dernières versions di
    - De même que pour le serveur mail, qui peut être utilisé pour du Spam, Phishing, Spoofing, et pourrait être lui aussi victime de DDOS
 
 # 3. **Analyse des risque :**
+Voici le tableau réordonné en fonction du niveau de risque, du plus élevé au moins élevé :
+
 | \# | Menace | Probabilité | Impact | Estimation du risque | Contre-mesure |
-|:---------:|:--------:|:--------:|:--------:|:--------:|:--------:|
-| 1 | perte physique du vps| faible| élevé| élevé | redondance du vps dans d'autre lieu|
-| 2 |Vulnérabilités du serveur de messagerie | Moyenne | Élevé | Élevé | Mises à jour régulières et surveillance de la sécurité |
-| 3 |Attaques par injection SQL sur la base de données | Moyenne | faible( pas de donné sensible) | moyen | Utilisation de requêtes paramétrées et contrôles d'entrée |
-| 4 | Attaques DDoS sur le serveur Web | Faible | Moyen | Moyen | Mise en place d'un CDN ou d'un service anti-DDoS  tel que Cloudflare|
-| 5 | Vulnérabilités du logiciel Nginx | Faible | Élevé | Moyen | Mises à jour régulières et surveillance de la sécurité |
-| 6 | Vulnérabilités du serveur DNS | Faible | Élevé | Moyen | Mises à jour régulières et configuration sécurisée |
-| 7 | Mail Spoofing (faux email) | Moyenne | Élevé | Élevé | Mise en place de SPF, DKIM et DMARC |
+|:--:|:------:|:-----------:|:------:|:-------------------:|:-------------:|
+| 1  | Perte physique du VPS | Faible | Élevé | Élevé | Redondance du VPS dans d'autres lieux |
+| 2  | Vulnérabilités du serveur de messagerie | Moyenne | Élevé | Élevé | Mises à jour régulières et surveillance de la sécurité |
+| 3  | Attaques DDoS sur le serveur Web | Faible | Moyen | Moyen | Mise en place d'un CDN ou d'un service anti-DDoS tel que Cloudflare |
+| 4  | Attaques par injection SQL sur la base de données | Moyenne | Faible (pas de données sensibles) | Moyen | Utilisation de requêtes paramétrées et contrôles d'entrée |
+| 5  | Vulnérabilités du logiciel Nginx | Faible | Élevé | Moyen | Mises à jour régulières et surveillance de la sécurité |
+| 6  | Vulnérabilités du serveur DNS | Faible | Élevé | Moyen | Mises à jour régulières et configuration sécurisée |
+| 7  | Mail Spoofing (faux email) | Moyenne | Élevé | Élevé | Mise en place de SPF, DKIM et DMARC |

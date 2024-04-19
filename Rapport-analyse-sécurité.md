@@ -61,3 +61,7 @@ Les images utilisées pour les conteneurs sont toutes les dernières versions di
    - De même que pour le serveur mail, qui peut être utilisé pour du Spam, Phishing, Spoofing, et pourrait être lui aussi victime de DDOS
 
 # 3. **Analyse des risque :**
+| En-tête 1 | En-tête 2 | En-tête 3 |
+|:---------:|:--------:|:--------:|
+|   Centré  |   Centré |  Centré  |
+| Aligné à gauche | Aligné à droite | Centré |

@@ -52,6 +52,14 @@ Les images utilisées pour les conteneurs sont toutes les dernières versions di
 
 ## 2.4 **Potentielle faille de sécurité dans l'infrastructure :**
 
+  - Premièrement, dû au faite que nous utilisons un serveur privée distant pour l’infrastructure, tous problèmes revenant du physique relève de OVH. Cela nous rend dépend du matériel, de l’état physique, du milieu météorologique et de la configuration apporté par le service OVH sur notre serveur.
+
+Le serveur utilisé, étant externe, rend le communication dépendant d’internet. On pourrait se retrouver dans des cas concrets de panne :
+ * Réseau
+ * Matériel
+ * Electrique
+
+
   - Pour l’instant, notre vps est bien protégé mais il y a encore à plusieurs éléments. Il peu être victime faire DDOS par exemple (Déni de service), par exemple et dans ce cas toute l’infrastructure chuterais. Comme tout ne tiens que sur un vps, en cas de problème chez ovh tout pourrait être perdu en une fois.
 
    - Ensuite, si par erreurs nous laissons des failles dans notre page web permettant par exemple à quelqu’un d’injecter du code malicieux il pourrait récupérer des données sensibles d’utilisateurs par exemple en récupérant les cookies.
@@ -63,7 +71,6 @@ Les images utilisées pour les conteneurs sont toutes les dernières versions di
    - De même que pour le serveur mail, qui peut être utilisé pour du Spam, Phishing, Spoofing, et pourrait être lui aussi victime de DDOS
 
 # 3. **Analyse des risque :**
-Voici le tableau réordonné en fonction du niveau de risque, du plus élevé au moins élevé :
 
 | \# | Menace | Probabilité | Impact | Estimation du risque | Contre-mesure |
 |:--:|:------:|:-----------:|:------:|:-------------------:|:-------------:|
@@ -74,8 +81,6 @@ Voici le tableau réordonné en fonction du niveau de risque, du plus élevé au
 | 5  | Vulnérabilités du logiciel Nginx | Faible | Élevé | Moyen | Mises à jour régulières et surveillance de la sécurité |
 | 6  | Vulnérabilités du serveur DNS | Faible | Élevé | Moyen | Mises à jour régulières et configuration sécurisée |
 | 7  | Mail Spoofing (faux email) | Moyenne | Élevé | Élevé | Mise en place de SPF, DKIM et DMARC |
-
-Bien sûr, voici comment adapter les contre-mesures en fonction des risques identifiés dans le tableau précédent :
 
 ### 4.Contre-mesures :
 
@@ -91,20 +96,19 @@ Bien sûr, voici comment adapter les contre-mesures en fonction des risques iden
    - Pour contrer les vulnérabilités du logiciel Nginx, mettre en place des processus de mise à jour réguliers et surveiller activement la sécurité du logiciel.
    - Pour contrer les vulnérabilités du serveur DNS, maintenir une politique stricte de mise à jour du logiciel et configurer le DNS de manière sécurisée pour éviter les attaques telles que le cache poisoning et l'id spoofing.
    - Pour contrer le mail spoofing et le détournement du serveur de messagerie, instaurer des mécanismes de protection tels que SPF, DKIM et DMARC, et surveiller régulièrement les activités suspectes sur le serveur de messagerie grâce au logs.
+   - Les vulnérabilités « zero-day » ne peuvent pas être mis d’écart pour certain logiciel et services installé, voir le système d’exploitation même. Vous pouvez trouver ici une présentation général de ce qu’est une faille « zero-day » : https://www.hpe.com/be/fr/what-is/zero-day-vulnerability.html
 
-Bien sûr, voici comment intégrer un processus d'amélioration continue pour assurer la sécurité de l'infrastructure informatique :
+### 5. Amélioration continue :
 
-### 6. Amélioration continue :
-
-6.1 **Veille technologique :**
+5.1 **Veille technologique :**
    - faire des recherches régulière sur les potentielles nouvelles menaces et les vulnérabilités découvertes dans les logiciels et les systèmes utilisés.
    - Suivre les nouveaux patch de sécurité et les recommandations des fournisseurs de logiciels pour appliquer rapidement les mises à jour nécessaires et en cas de problème aller sur des forum de la communauté pour demandé de l'aide.
 
-6.2 **Analyse du fonctionnement quotidien :**
+5.2 **Analyse du fonctionnement quotidien :**
    - Surveiller régulièrement que toute l'infrastructure est opérationnelle, y compris les logs, les alertes de sécurité et les performances du réseau.
    - Analyser les incidents de sécurité qui ont lieu dans le monde pour identifier les tendances, les faiblesses et les lacunes dans les contre-mesures existantes.
 
-6.4 **Adaptation des processus et contre-mesures :**
+5.4 **Adaptation des processus et contre-mesures :**
    - Revoir régulièrement les politiques de sécurité, les procédures et ce que vous avez lors des derniers incidents.
    - Mettre à jour les configurations de sécurité et les règles de pare-feu.
    - Effectuer des pentestes régulièrement.

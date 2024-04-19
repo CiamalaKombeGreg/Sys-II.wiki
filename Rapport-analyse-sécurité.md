@@ -48,7 +48,7 @@ Les images utilisées pour les conteneurs sont toutes les dernières versions di
    - MariaDB: [Rapport de sécurité](https://snyk.io/test/docker/mariadb)
 
 
-## 2.4 **Potentielle faille de sécurité dans l'infrastructure**
+## 2.4 **Potentielle faille de sécurité dans l'infrastructure :**
 
   - Pour l’instant, notre vps est bien protégé mais il y a encore à plusieurs éléments. Il peu être victime faire DDOS par exemple (Déni de service), par exemple et dans ce cas toute l’infrastructure chuterais. Comme tout ne tiens que sur un vps, en cas de problème chez ovh tout pourrait être perdu en une fois.
 
@@ -60,4 +60,4 @@ Les images utilisées pour les conteneurs sont toutes les dernières versions di
 
    - De même que pour le serveur mail, qui peut être utilisé pour du Spam, Phishing, Spoofing, et pourrait être lui aussi victime de DDOS
 
-# 3 ** Annalyse des risque **
+# 3. **Analyse des risque :**

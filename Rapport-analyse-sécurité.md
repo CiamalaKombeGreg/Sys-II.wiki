@@ -56,5 +56,7 @@ Les images utilisées pour les conteneurs sont toutes les dernières versions di
 
    - Un autre potentiel problème c’est qu’il n’y a aucun cryptage des données se trouvant dans Mariadb ne permettant pas de protéger les datas en case de voles. De Plus, les mots de passe et noms d'utilisateur pour la base de données sont malheureusement en clair dans le fichier .env, ce qui représente un risque de sécurité.
 
-   - On peut aussi cité menaces typiques d'un DNS c'est à dire l'ID spoofing, le DDOS, le cahe poisoning et le tunneling DNS
+   - On peut aussi cité menaces typiques d'un DNS c'est à dire l'ID spoofing, le DDOS, le cache poisoning et le tunneling DNS.
+
+   - De même que pour le serveur mail, qui peut être utilisé pour du Spam, Phishing, Spoofing, et pourrait être lui aussi victime de DDOS
 

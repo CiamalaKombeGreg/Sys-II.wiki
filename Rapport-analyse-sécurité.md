@@ -63,5 +63,13 @@ Les images utilisées pour les conteneurs sont toutes les dernières versions di
 # 3. **Analyse des risque :**
 | \# | Menace | Probabilité | Impact | Estimation du risque | Contre-mesure |
 |:---------:|:--------:|:--------:|:--------:|:--------:|:--------:|
-| Centré | Centré | Centré | Centré | Centré | Centré |
-| Centré | Centré | Centré | Centré | Centré | Centré |
+| 1 | Centré | Centré | Centré | Centré | Centré |
+| 2 | Centré | Centré | Centré | Centré | Centré |
+| 3 | Centré | Centré | Centré | Centré | Centré |
+| 4 | Centré | Centré | Centré | Centré | Centré |
+| 5 | Centré | Centré | Centré | Centré | Centré |
+| 6 | Centré | Centré | Centré | Centré | Centré |
+| 7 | Centré | Centré | Centré | Centré | Centré |
+| 8 | Centré | Centré | Centré | Centré | Centré |
+| 9 | Centré | Centré | Centré | Centré | Centré |
+| 10 | Centré | Centré | Centré | Centré | Centré |

@@ -1,0 +1,50 @@
+1. **Identification des biens à protéger :**
+
+   1.1 **Serveur VPS :**
+   
+   Le serveur VPS constitue l'infrastructure principale hébergeant tous les conteneurs Docker. Il est impératif de garantir sa sécurité contre tout accès non autorisé.
+
+   1.2 **Conteneurs Docker :**
+   
+   Chaque conteneur Docker représente un bien à protéger :
+   
+   - **Nginx :** Serveur Web hébergeant des sites web.
+   - **Serveur DNS :** Assurant la résolution DNS pour l'infrastructure.
+   - **Serveur de messagerie :** Gérant les e-mails pour le domaine.
+   - **Base de données (DB) :** Stockant des données sensibles.
+   - **Serveur PHP :** Exécutant des applications web dynamiques.
+   
+   1.3 **Données :**
+   
+   Les données stockées dans la base de données ainsi que les e-mails et les informations de configuration du serveur de messagerie sont des biens critiques à protéger.
+
+   1.4 **Réseaux Docker :**
+   
+   Les réseaux Docker, comme ceux séparant Nginx, PHP et la base de données, doivent être sécurisés pour limiter l'accès non autorisé entre les conteneurs.
+
+2. **Versions des logiciels :**
+
+   Les images utilisées pour les conteneurs sont toutes les dernières versions disponibles, ce qui constitue une bonne pratique de sécurité. Cependant, il est important de noter que l'image du serveur DNS n'est pas la dernière disponible, ce qui peut présenter des risques de sécurité.
+
+3. **Configurations de sécurité :**
+
+   - Pour la base de données, un sous-réseau distinct a été créé pour que seul le serveur PHP puisse y accéder, empêchant ainsi Nginx d'y accéder directement. De plus, l'utilisateur root de la base de données est désactivé, et le nouvel utilisateur woodytoys n'a accès à la base de données qu'en lecture seule.
+   
+   - Pour la partie web, toutes les requêtes sur le port 80 sont redirigées vers le port 443 pour garantir une connexion sécurisée via HTTPS. Le site web est certifié HTTPS grâce à Let's Encrypt, certifiant également le nom de domaine.
+   
+   - Les mots de passe et noms d'utilisateur pour la base de données sont malheureusement en clair dans le fichier .env, ce qui représente un risque de sécurité.
+   
+   - Pour le serveur DNS, DNSSEC a été mis en place pour renforcer la sécurité des résolutions DNS.
+   
+   - Pour le VPS, un pare-feu a été configuré, le mot de passe pour se connecter a été désactivé, Fail2Ban a été installé comme mesure de prévention des attaques par force brute, et l'authentification par clé RSA a été mise en place pour SSH. De plus, l'utilisateur root a été désactivé et de nouveaux utilisateurs ont été créés.
+   
+   - Pour le serveur de messagerie, SpamAssassin a été activé, Let's Encrypt a été configuré dans le fichier .env, et des signatures DKIM, SPF et DMARC ont été mises en place dans le DNS. Des journaux ont été activés pour tous les services.
+
+4. **Derniers rapports de sécurité des images :**
+
+   - Nginx: [Rapport de sécurité](https://snyk.io/test/docker/nginx)
+   - Serveur de messagerie: [Rapport de sécurité](https://docker-mailserver.github.io/docker-mailserver/latest/config/security/understanding-the-ports/)
+   - PHP: [Rapport de sécurité](https://snyk.io/test/docker/php)
+   - MariaDB: [Rapport de sécurité](https://snyk.io/test/docker/mariadb)
+
+Cette analyse détaillée fournit un aperçu complet des mesures de sécurité mises en place et des vulnérabilités potentielles à prendre en compte dans ton environnement Docker.

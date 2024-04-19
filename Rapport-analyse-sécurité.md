@@ -34,15 +34,20 @@
 
    ## 2.2 **Configurations de sécurité :**
 
-   - Pour la base de données, un sous-réseau distinct a été créé pour que seul le serveur PHP puisse y accéder, empêchant ainsi Nginx d'y accéder directement. De plus, l'utilisateur root de la base de données est désactivé, et le nouvel utilisateur woodytoys n'a accès à la base de données qu'en lecture seule.
+   - Pour la base de données, un sous-réseau distinct a été créé pour que seul le serveur PHP puisse y accéder, empêchant ainsi Nginx d'y accéder 
+     directement. De plus, l'utilisateur root de la base de données est désactivé, et le nouvel utilisateur woodytoys n'a accès à la base de données 
+     qu'en lecture seule.
    
    - Pour la partie web, toutes les requêtes sur le port 80 sont redirigées vers le port 443 pour garantir une connexion sécurisée via HTTPS. Le site web est certifié HTTPS grâce à Let's Encrypt, certifiant également le nom de domaine.
    
    - Pour le serveur DNS, DNSSEC (cryptographie asymétrique) a été mis en place pour renforcer la sécurité des résolutions DNS.
    
-   - Pour le VPS, un pare-feu a été configuré, le mot de passe pour se connecter a été désactivé, Fail2Ban a été installé comme mesure de prévention des attaques par force brute, et l'authentification par clé RSA a été mise en place pour SSH. De plus, l'utilisateur root a été désactivé et de nouveaux utilisateurs ont été créés.
+   - Pour le VPS, un pare-feu a été configuré, le mot de passe pour se connecter a été désactivé, Fail2Ban a été installé comme mesure de prévention des 
+     attaques par force brute, et l'authentification par clé RSA a été mise en place pour SSH. De plus, l'utilisateur root a été désactivé et de nouveaux 
+     utilisateurs ont été créés.
    
-   - Pour le serveur de messagerie, SpamAssassin a été activé, Let's Encrypt a été configuré dans le fichier .env, et des signatures DKIM, SPF et DMARC ont été mises en place dans le DNS. Des journaux ont été activés pour tous les services.
+   - Pour le serveur de messagerie, SpamAssassin a été activé, Let's Encrypt a été configuré dans le fichier .env, et des signatures DKIM, SPF et DMARC 
+     ont été mises en place dans le DNS. Des journaux ont été activés pour tous les services.
 
    ## 2.3 **Derniers rapports de sécurité des images :**
 
@@ -52,8 +57,13 @@
    - MariaDB: [Rapport de sécurité](https://snyk.io/test/docker/mariadb)
 
    ## 2.4 **Potentielle faille de sécurité dans l'infrastructure**
-  - Pour l’instant notre vps est bien protégé mais il est encore à plusieurs éléments. Il peu se faire DDOS par exemple (Déni de service), par exemple et dans ce cas toute l’infrastructure chuterais. Comme tout ne tiens que sur un vps, en cas de problème chez ovh tout pourrait être perdu en une fois.
 
-   - Ensuite si par erreurs nous laissons des failles dans notre page web permettant par exemple à quelqu’un d’injecter du code malicieux il pourrait récupérer des données sensibles d’utilisateurs par exemple ou bien même accéder au donné de la base de données .
+  - Pour l’instant notre vps est bien protégé mais il est encore à plusieurs éléments. Il peu se faire DDOS par exemple (Déni de service), par exemple et 
+    dans ce cas toute l’infrastructure chuterais. Comme tout ne tiens que sur un vps, en cas de problème chez ovh tout pourrait être perdu en une fois.
 
-    - Un autre potentiel problème c’est qu’il n’y a aucun cryptage des données se trouvant dans Mariadb ne permettant pas de protéger les datas en case de voles. De Plus, les mots de passe et noms d'utilisateur pour la base de données sont malheureusement en clair dans le fichier .env, ce qui représente un risque de sécurité.
+   - Ensuite si par erreurs nous laissons des failles dans notre page web permettant par exemple à quelqu’un d’injecter du code malicieux il pourrait 
+     récupérer des données sensibles d’utilisateurs par exemple ou bien même accéder au donné de la base de données .
+
+    - Un autre potentiel problème c’est qu’il n’y a aucun cryptage des données se trouvant dans Mariadb ne permettant pas de protéger les datas en case 
+      de voles. De Plus, les mots de passe et noms d'utilisateur pour la base de données sont malheureusement en clair dans le fichier .env, ce qui 
+      représente un risque de sécurité.

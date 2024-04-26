@@ -1,12 +1,12 @@
-# 1. **Identification des biens à protéger :**
+# 1. Identification des biens à protéger :
 
 ![safe](https://github.com/CiamalaKombeGreg/Sys-II/assets/115943634/30539714-c670-46f2-948c-7613143a5cff)
 
-## 1.1 **Serveur VPS** :
+## 1.1 Serveur VPS :
 
 Le serveur VPS constitue l'infrastructure principale hébergeant tous les conteneurs Docker. Il est impératif de garantir sa sécurité contre tout accès non autorisé.
 
-### 1.2 **Conteneurs Docker :**
+## 1.2 Conteneurs Docker :
 
 Chaque conteneur Docker représente un bien à protéger :
 - **Nginx :** Serveur Web hébergeant des sites web.
@@ -15,21 +15,21 @@ Chaque conteneur Docker représente un bien à protéger :
 - **Base de données (DB) :** Stockant des données sensibles.
 - **Serveur PHP :** Exécutant des applications web dynamiques.
 
-### 1.3 **Données :**
+## 1.3 Données :
 
 Les données stockées dans la base de données ainsi que les e-mails et les informations de configuration du serveur de messagerie sont des biens critiques à protéger.
 
-### 1.4 **Réseaux Docker :**
+## 1.4 Réseaux Docker :
 
 Les réseaux Docker, comme ceux séparant Nginx, PHP et la base de données, doivent être sécurisés pour limiter l'accès non autorisé entre les conteneurs. Il en advient de positionner la base de donner dans une zone réseau non-accessible par le public, certains serveurs devront pour leur cas être positionner dans une DMZ (Zone démilitarisé).
 
-# 2. **Vulnérabilités et menaces**
+# 2. Vulnérabilités et menaces
 
-### 2.1 **Versions des logiciels :**
+## 2.1 Versions des logiciels :
 
 Les images utilisées pour les conteneurs sont toutes les dernières versions disponibles, ce qui est en soi une bonne pratique de sécurité. Cependant, il est important de notifier que l'image du serveur DNS n'est pas la dernière disponible, ce qui peut présenter des risques de sécurité.
 
-### 2.3 **Derniers rapports de sécurité des images :**
+## 2.3 Derniers rapports de sécurité des images :
 
    - Nginx: [Rapport de sécurité](https://snyk.io/test/docker/nginx)
    - Serveur de messagerie: [Rapport de sécurité](https://docker-mailserver.github.io/docker-mailserver/latest/config/security/understanding-the-ports/)
@@ -37,7 +37,7 @@ Les images utilisées pour les conteneurs sont toutes les dernières versions di
    - MariaDB: [Rapport de sécurité](https://snyk.io/test/docker/mariadb)
 
 
-### 2.4 **Potentielle faille de sécurité dans l'infrastructure :**
+## 2.4 Potentielle faille de sécurité dans l'infrastructure :
 
   - Premièrement, dû au faite que nous utilisons un serveur privée distant pour l’infrastructure, tous problèmes revenant du physique relève de OVH. Cela nous rend dépend du matériel, de l’état physique, du milieu météorologique et de la configuration apporté par le service OVH sur notre serveur.
 
@@ -59,9 +59,9 @@ Le serveur utilisé, étant externe, rend le communication dépendant d’intern
 
    -Les vulnérabilités « zero-day » ne peuvent pas être mis à l’écart pour certain logiciel et services installé, voir mêm pour le système d’exploitation. Vous pouvez trouver ici une présentation général de ce qu’est une faille « zero-day » : https://www.hpe.com/be/fr/what-is/zero-day-vulnerability.html
 
-# 3. **Analyse des risque :**
+# 3. Analyse des risque :
 
-### 3.2 VPS
+## 3.2 VPS
 
 | Menace                     | Probabilité | Impact | Estimation du risque | Contre-mesure              |
 |:--------------------------:|:-----------:|:------:|:--------------------:|:--------------------------:|
@@ -73,7 +73,7 @@ Le serveur utilisé, étant externe, rend le communication dépendant d’intern
 
 
 
-### 3.2 DNS
+## 3.2 DNS
 
 | Menace                     | Probabilité | Impact | Estimation du risque | Contre-mesure              |
 |:--------------------------:|:-----------:|:------:|:--------------------:|:--------------------------:|
@@ -82,7 +82,7 @@ Le serveur utilisé, étant externe, rend le communication dépendant d’intern
 | Cache Poisoning            | Faible      | Fort   | Moyen                | DNSSEC                     |
 | Dénie de Service (DDOS)    | Moyenne     | Fort   | Elevé                | RDP (5.)                   |
 
-### 3.3 WEB
+## 3.3 WEB
 
 | Menace                                 | Probabilité | Impact | Estimation du risque | Contre-mesure                                            |
 |:--------------------------------------:|:-----------:|--------|:--------------------:|:--------------------------------------------------------:|
@@ -94,7 +94,7 @@ Le serveur utilisé, étant externe, rend le communication dépendant d’intern
 | Injection SQL                          | Fort        | Faible (pas de données sensibles)| Moyen | Utilisation de requêtes paramétrées et contrôles d'entrée |
 
 
-### 3.4 MAIL
+## 3.4 MAIL
 
 | Menace                                 | Probabilité | Impact | Estimation du risque | Contre-mesure                                             |
 |:--------------------------------------:|:-----------:|:------:|:--------------------:|:---------------------------------------------------------:|
@@ -106,15 +106,15 @@ Le serveur utilisé, étant externe, rend le communication dépendant d’intern
 
 # 4.Contre-mesures :
 
-### 4.1 **Personnes :**
+## 4.1 Personnes :
    - Former les utilisateurs du vps à reconnaître et à réagir aux risques les plus critiques, tels que la perte physique du VPS et les vulnérabilités du serveur de messagerie, en insistant sur les procédures d'urgence et les meilleures pratiques de sécurité.
 
-### 4.2 **Éléments physiques :**
+## 4.2 Éléments physiques :
    - faire en sorte que l'endroit où est hébergé les vps soit un lieu sécurisé tel que chez OVH où est logé nos servers actuellemnt.
 
-### 4.3 **Éléments informatiques :**
+## 4.3 Éléments informatiques :
 
-**VPS :**
+# VPS :
 
    - Configuration d'un pare-feu grâce à ´ufw´ est la première étape permettant de garantir le contrôle d'accès des vps
    - Désactivation du mot de passe pour se connecter et mise en place de l'authentification par clé RSA  pour SSH permet lui aussi de garantir le contrôle d'accès aux vps
@@ -122,22 +122,22 @@ Le serveur utilisé, étant externe, rend le communication dépendant d’intern
    - Nous avons changé le port par défaut de connection avec ssh pour éviter d'être trop spamer par les tentative de connection
    - L'utilisateur root a été désactivé et de nouveaux utilisateurs ont été créés à plus faible privilèges pour garantir la sécurité des service en cas d'intrusion dans les vps.
 
-**DNS :**
+# DNS :
 
    - Mise en place du DNSSEC (cryptographie asymétrique) pour renforcer la sécurité des résolutions DNS. Cela protège directement de l' `ID Spoofing` et du `Cache Poisoning`
 
-**NGINX :**   
+### NGINX :  
 
    - Toutes les requêtes sur le port 80 sont redirigées vers le port 443 pour garantirLa sécurisation des communications via HTTPS
    - Le site web est certifié HTTPS grâce à Let's Encrypt, certifiant également le nom de domaine.
 
-**MARIADB :** 
+### MARIADB :
    
    - un sous-réseau distinct a été créé pour que seul le serveur PHP puisse accéder à la base de données (cela permet l'isolation des service), empêchant ainsi Nginx d'y accéder directement à la base de données, protégeant des potentiel injections SQL
    - Le php permet de se connecter non pas au root, mais seulement à un utilisateur qui n'a les droit que pour lire la base de donnée, assurant la sécurité des données
    - Mise en place d'une backup de la base de donnée en cas de perte de données massive
 
-**MAIL :** 
+### MAIL : 
 
    - Pour le serveur de messagerie, SpamAssassin a été activé pour éviter tout type de spam
    - Let's Encrypt a été configuré dans le fichier .env	pour permettant donc d'utiliser le protocole de cryptographie asymétrique TLS pour IMAP et SMTP

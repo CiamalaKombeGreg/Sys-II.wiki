@@ -83,30 +83,34 @@ Le serveur utilisé, étant externe, rend le communication dépendant d’intern
 
 **VPS :**
 
-   - Configuration d'un pare-feu
-   - Désactivation du mot de passe pour se connecter et l'authentification par clé RSA a été mise en place pour SSH
+   - Configuration d'un pare-feu grâce à ´ufw´
+   - Désactivation du mot de passe pour se connecter et mise en place de l'authentification par clé RSA  pour SSH
    - Fail2Ban a été installé comme mesure de prévention des attaques par force brute
+   - Nous avons changé le port par défaut de connection avec ssh pour éviter d'être trop spamer
    - L'utilisateur root a été désactivé et de nouveaux utilisateurs ont été créés.
 
 **DNS :**
 
-   - Mise en place du DNSSEC (cryptographie asymétrique) pour renforcer la sécurité des résolutions DNS. Cela protège directement de l' `ID Spoofing` et `Cache Poisoning`
+   - Mise en place du DNSSEC (cryptographie asymétrique) pour renforcer la sécurité des résolutions DNS. Cela protège directement de l' `ID Spoofing` et du `Cache Poisoning`
 
 **NGINX :**   
 
-   - Toutes les requêtes sur le port 80 sont redirigées vers le port 443 pour garantir une connexion sécurisée via HTTPS
+   - Toutes les requêtes sur le port 80 sont redirigées vers le port 443 pour garantirLa sécurisation des communications via HTTPS
    - Le site web est certifié HTTPS grâce à Let's Encrypt, certifiant également le nom de domaine.
 **MARIADB :** 
    
-   - Pour la base de données, un sous-réseau distinct a été créé pour que seul le serveur PHP puisse y accéder, empêchant ainsi Nginx d'y accéder directement
-   - Le php se connecte non pas au root, mais à un nouvel utilisateur qui n'a accès à la base de données qu'en lecture
-   
+   - un sous-réseau distinct a été créé pour que seul le serveur PHP puisse accéder à la base de données, empêchant ainsi Nginx d'y accéder directement à la base de données, protégeant des injections SQL
+   - Le php permet de se connecter non pas au root, mais seulement à un utilisateur qui n'a les droit que pour lire la base de donnée, assurant la sécurité des données
+   - Mise en place d'une backup de la base de donnée en cas de perte de données massive
+
 **MAIL :** 
 
-   - Pour le serveur de messagerie, SpamAssassin a été activé
-   - Let's Encrypt a été configuré dans le fichier .env
-   - Les signatures DKIM, SPF et DMARC ont été mises en place dans le DNS
-   - Mise en place des logs
+   - Pour le serveur de messagerie, SpamAssassin a été activé pour éviter tout type de spam
+   - Let's Encrypt a été configuré dans le fichier .env	pour permettant donc d'utiliser le protocole de cryptographie asymétrique TLS pour IMAP et SMTP
+   - Les signatures DKIM ont été mise place permettant de garantir l'intégrité de données et l'authentification du domaine d'envoie
+   - Implémentation de SPF qui est une autre façon d'authentifier le domaine d'envoie pour éviter d'être black-lister par d'autre serveur mail
+   - DMARC à été intégrer dans le DNS pour publier notre politique de gestion des mail
+   - Mise en place des logs pour le server
 
 ### 5. Maintenance à long terme :
 

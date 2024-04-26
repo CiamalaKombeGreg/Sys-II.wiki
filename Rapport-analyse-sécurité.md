@@ -1,4 +1,4 @@
-# 1. Identification des biens à protéger :
+# 1. Identification des biens à protéger
 
 ![netPNG](https://github.com/CiamalaKombeGreg/Sys-II/assets/115943634/e723e17f-f289-4352-a2e6-1988f264c3b5)
 
@@ -88,15 +88,15 @@ Le serveur utilisé, étant externe, rend le communication dépendant d’intern
 
 ### 2.4.6 Autre
 
-   - Les vulnérabilités « zero-day » ne peuvent pas être mis à l’écart pour certain logiciel et services installé, voir mêm pour le système d’exploitation. Vous pouvez trouver ici une présentation général de ce qu’est une faille « zero-day » : https://www.hpe.com/be/fr/what-is/zero-day-vulnerability.html
+   - Les vulnérabilités « zero-day » ne peuvent pas être mis à l’écart pour certain logiciel et services installé, voir même pour le système d’exploitation. Vous pouvez trouver ici une présentation général de ce qu’est une faille « zero-day » : https://www.hpe.com/be/fr/what-is/zero-day-vulnerability.html
 
-# 3. Analyse des risque :
+# 3. Analyse des risque 
 
 ## 3.1 VPS
 
 | Menace                     | Probabilité | Impact | Estimation du risque | Contre-mesure              |
 |:--------------------------:|:-----------:|:------:|:--------------------:|:--------------------------:|
-| Dénie de Service (DDOS)    | Fort        | Fort   | Elevé                | RDP (5.)                   |
+| Dénie de Service (DDOS)    | Fort        | Fort   | Elevé                | DRP (5.)                   |
 | Brutforce                  | Fort        | Fort   | Elevé                | FAIL2BAN                   |
 | intégrité des hotes        | Faible      | Fort   | Elevé                | Fire-Wall, clée RSA, changement port SSH désactivation du root et création d'utilisateurs à faible privilèges |
 
@@ -111,13 +111,13 @@ Le serveur utilisé, étant externe, rend le communication dépendant d’intern
 | Accès au service en tant que root      | Moyenne     | Fort   | Elevé  | gestion des accès grâce à la sécurisation du vps |
 | ID spoofing                | Faible      | Fort   | Moyen                | DNSSEC                     |
 | Cache Poisoning            | Faible      | Fort   | Moyen                | DNSSEC                     |
-| Dénie de Service (DDOS)    | Moyenne     | Fort   | Elevé                | RDP (5.)                   |
+| Dénie de Service (DDOS)    | Moyenne     | Fort   | Elevé                | DRP (5.)                   |
 
 ## 3.3 WEB
 
 | Menace                                 | Probabilité | Impact | Estimation du risque | Contre-mesure                                            |
 |:--------------------------------------:|:-----------:|--------|:--------------------:|:--------------------------------------------------------:|
-| Dénie de Service (DDOS)                | Moyenne     | Fort   | Elevé                | RDP (5.)                                                 |
+| Dénie de Service (DDOS)                | Moyenne     | Fort   | Elevé                | DRP (5.)                                                 |
 | Accès au service en tant que root      | faible      | Fort   | Moyen                | Isolation du service et filtrage d'accès et gestion des accès grâce à la sécurisation du vps |
 | Attaque par injection                  | Faible      | Fort   | Moyen                | Sécurisation des champs inputs et requête paramètre      |
 | faille cryptographique                 | Moyen       | Moyen  | Moyen                | Mise en place de https                                   |
@@ -129,13 +129,13 @@ Le serveur utilisé, étant externe, rend le communication dépendant d’intern
 
 | Menace                                 | Probabilité | Impact | Estimation du risque | Contre-mesure                                             |
 |:--------------------------------------:|:-----------:|:------:|:--------------------:|:---------------------------------------------------------:|
-| Dénie de Service (DDOS)                | Moyenne     | Fort   | Elevé                |RDP (5.)                                                   |
+| Dénie de Service (DDOS)                | Moyenne     | Fort   | Elevé                |DRP (5.)                                                   |
 | Accès au service en tant que root      | Moyenne     | Fort   | Elevé                | gestion des accès grâce à la sécurisation du vps          |
 | Faille de confidentialité              | Moyenne     | Moyen  | Moyen                | Mise en place de TLS pour SMTP et IMAP                    |                                          |
 | Intégrité des données                  | Haute       | Fort   | Elevé                | TLS, signature DKIM, et SPF (mécanisme de ad-hoc)                               |
 | Spam                                   | Haute       | Fort   | Très élevé           | DMARC et SpamAssassin                                     |
 
-# 4.Contre-mesures :
+# 4.Contre-mesures 
 
 ## 4.1 Personnes :
    - Former les utilisateurs du vps à reconnaître et à réagir aux risques les plus critiques, tels que la perte physique du VPS et les vulnérabilités du serveur de messagerie, en insistant sur les procédures d'urgence et les meilleures pratiques de sécurité.
@@ -149,18 +149,18 @@ Le serveur utilisé, étant externe, rend le communication dépendant d’intern
 
    - Configuration d'un pare-feu grâce à ´ufw´ est la première étape permettant de garantir le contrôle d'accès des vps
    - Désactivation du mot de passe pour se connecter et mise en place de l'authentification par clé RSA  pour SSH permet lui aussi de garantir le contrôle d'accès aux vps
-   - Fail2Ban a été installé comme mesure de prévention des attaques par force brute
-   - Nous avons changé le port par défaut de connection avec ssh pour éviter d'être trop spamer par les tentative de connection
+   - `Fail2Ban` a été installé comme mesure de prévention des attaques par brute force
+   - Nous avons changé le port par défaut de connection avec `ssh ` pour éviter d'être trop spamer par les tentative de connection
    - L'utilisateur root a été désactivé et de nouveaux utilisateurs ont été créés à plus faible privilèges pour garantir la sécurité des service en cas d'intrusion dans les vps.
 
 ### DNS :
 
-   - Mise en place du DNSSEC (cryptographie asymétrique) pour renforcer la sécurité des résolutions DNS. Cela protège directement de l' `ID Spoofing` et du `Cache Poisoning`
+   - Mise en place du `DNSSEC` (cryptographie asymétrique) pour renforcer la sécurité des résolutions DNS. Cela protège directement de l' `ID Spoofing` et du `Cache Poisoning`
 
 ### NGINX :  
 
    - Toutes les requêtes sur le port 80 sont redirigées vers le port 443 pour garantirLa sécurisation des communications via HTTPS
-   - Le site web est certifié HTTPS grâce à Let's Encrypt, certifiant également le nom de domaine.
+   - Le site web est certifié HTTPS grâce à `Let's Encrypt`, certifiant également le nom de domaine.
 
 ### MARIADB :
    
@@ -170,11 +170,11 @@ Le serveur utilisé, étant externe, rend le communication dépendant d’intern
 
 ### MAIL : 
 
-   - Pour le serveur de messagerie, SpamAssassin a été activé pour éviter tout type de spam
-   - Let's Encrypt a été configuré dans le fichier .env	pour permettant donc d'utiliser le protocole de cryptographie asymétrique TLS pour IMAP et SMTP
-   - Les signatures DKIM ont été mise place permettant de garantir l'intégrité de données et l'authentification du domaine d'envoie
-   - Implémentation de SPF qui est une autre façon d'authentifier le domaine d'envoie pour éviter d'être black-lister par d'autre serveur mail
-   - DMARC à été intégrer dans le DNS pour publier notre politique de gestion des mail
+   - Pour le serveur de messagerie, `SpamAssassin` a été activé pour éviter tout type de spam
+   - Let's Encrypt a été configuré dans le fichier .env	pour permettant donc d'utiliser le protocole de cryptographie asymétrique `TLS ` pour `IMAP` et `SMTP`
+   - Les signatures `DKIM` ont été mise place permettant de garantir l'intégrité de données et l'authentification du domaine d'envoie
+   - Implémentation de `SPF` qui est une autre façon d'authentifier le domaine d'envoie pour éviter d'être black-lister par d'autre serveur mail
+   - `DMARC ` à été intégrer dans le DNS pour publier notre politique de gestion des mail
    - Mise en place des logs pour le server
 
 # 5. Maintenance à long terme :
@@ -187,12 +187,12 @@ Le serveur utilisé, étant externe, rend le communication dépendant d’intern
   
   - Vérifier que le renouvellement des certificats par let's Encrypte ce fait bien régulièrement
 
-### Disaster Recovery Plan (RDP) grâce à de la high availability et high scalability:
+### Disaster Recovery Plan (DRP) grâce à de la high availability et high scalability:
 
   * mise en place redondance des infrastructures
   * mise en place du load balancing
 
-  - Tester tout les 3 mois environ le DRP 
+  - Tester tout les 3 mois environ le `DRP `
 
 
 

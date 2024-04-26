@@ -12,11 +12,11 @@ nous avons placer un firewall avec `ufw` dans notre dans notre vps ne laissant p
 
 ### Ports publique
 
-En rouge vous pouvez voir chacun des ports publié pour chacun des containers
+En rouge vous pouvez voir chacun des ports publié pour chacun des containeurs
 
 ### Subnet
 
-Vous remarquerez qu'en rose nous avons des subnet nommés. Chaque docker container à son propre subnet pour une raison d'isolation, mais grâce à un fichier docker-compose.yml nous avons pu créer les subnets `DB` pour la database et `NET ` pour le server web. Pour qu'il puissent communiqué nous avons  placer un container PHP se trouvant dans les deux subnets permettant de communiquer tout en restant isolé de façon sécurisé.
+Vous remarquerez qu'en rose nous avons des subnet nommés. Chaque containeur docker  à son propre subnet pour une raison d'isolation, mais grâce à un fichier docker-compose.yml nous avons pu créer les subnets `DB` pour la database et `NET ` pour le server web. Pour qu'il puissent communiqué nous avons  placer un containeur PHP se trouvant dans les deux subnets permettant de communiquer à la database tout en la gardant isolé de façon sécurisé.
 
 ## 1.2 Serveur VPS :
 

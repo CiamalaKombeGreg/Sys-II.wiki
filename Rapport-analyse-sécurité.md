@@ -1,6 +1,6 @@
 # 1. Identification des biens à protéger :
 
-![safe](https://github.com/CiamalaKombeGreg/Sys-II/assets/115943634/30539714-c670-46f2-948c-7613143a5cff)
+![netPNG](https://github.com/CiamalaKombeGreg/Sys-II/assets/115943634/e723e17f-f289-4352-a2e6-1988f264c3b5)
 
 ## 1.1 Serveur VPS :
 

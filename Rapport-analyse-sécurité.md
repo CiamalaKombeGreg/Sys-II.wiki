@@ -61,27 +61,48 @@ Le serveur utilisé, étant externe, rend le communication dépendant d’intern
 
 # 3. **Analyse des risque :**
 
-### 3.1 DNS
+### 3.2 VPS
 
 | Menace                     | Probabilité | Impact | Estimation du risque | Contre-mesure              |
 |:--------------------------:|:-----------:|:------:|:--------------------:|:--------------------------:|
+| Dénie de Service (DDOS)    | Fort        | Fort   | Elevé                | RDP (5.)                   |
+| Brutforce                  | Fort        | Fort   | Elevé                | FAIL2BAN                   |
+| intégrité des hotes        | Faible      | Fort   | Elevé                | Fire-Wall, clée RSA, changement port SSH désactivation du root et création d'utilisateurs à faible privilèges |
+
+
+
+
+
+### 3.2 DNS
+
+| Menace                     | Probabilité | Impact | Estimation du risque | Contre-mesure              |
+|:--------------------------:|:-----------:|:------:|:--------------------:|:--------------------------:|
+| Accès au service en tant que root      | Moyenne     | Fort   | Elevé  | gestion des accès grâce à la sécurisation du vps |
 | ID spoofing                | Faible      | Fort   | Moyen                | DNSSEC                     |
 | Cache Poisoning            | Faible      | Fort   | Moyen                | DNSSEC                     |
-| Denie de Service (DDOS)    | Moyenne     | Fort   | Elevé                | RDP (5)                    |
+| Dénie de Service (DDOS)    | Moyenne     | Fort   | Elevé                | RDP (5.)                   |
+
+### 3.3 WEB
+
+| Menace                                 | Probabilité | Impact | Estimation du risque | Contre-mesure                                            |
+|:--------------------------------------:|:-----------:|--------|:--------------------:|:--------------------------------------------------------:|
+| Dénie de Service (DDOS)                | Moyenne     | Fort   | Elevé                | RDP (5.)                                                 |
+| Accès au service en tant que root      | faible      | Fort   | Moyen                | Isolation du service et filtrage d'accès et gestion des accès grâce à la sécurisation du vps |
+| Attaque par injection                  | Faible      | Fort   | Moyen                | Sécurisation des champs inputs et requête paramètre      |
+| faille cryptographique                 | Moyen       | Moyen  | Moyen                | Mise en place de https                                   |
+| Altération et violation des données    | Moyen       | Moyen  | Moyen                |Isolation de l'accès à la base de données et limitation des privilèges de l'utilisateur|
+| Injection SQL                          | Fort        | Faible (pas de données sensibles)| Moyen | Utilisation de requêtes paramétrées et contrôles d'entrée |
 
 
+### 3.4 MAIL
 
-
-
-| \# | Menace | Probabilité | Impact | Estimation du risque | Contre-mesure |
-|:--:|:------:|:-----------:|:------:|:-------------------:|:-------------:|
-| 1  | Perte physique du VPS | Faible | Élevé | Élevé | Redondance du VPS dans d'autres lieux |
-| 2  | Vulnérabilités du serveur de messagerie | Moyenne | Élevé | Élevé | Mises à jour régulières et surveillance de la sécurité |
-| 3  | Attaques DDoS sur le serveur Web | Faible | Moyen | Moyen | Mise en place d'un CDN ou d'un service anti-DDoS tel que Cloudflare |
-| 4  | Attaques par injection SQL sur la base de données | Moyenne | Faible (pas de données sensibles) | Moyen | Utilisation de requêtes paramétrées et contrôles d'entrée |
-| 5  | Vulnérabilités du logiciel Nginx | Faible | Élevé | Moyen | Mises à jour régulières et surveillance de la sécurité |
-| 6  | Vulnérabilités du serveur DNS | Faible | Élevé | Moyen | Mises à jour régulières et configuration sécurisée |
-| 7  | Mail Spoofing (faux email) | Moyenne | Élevé | Élevé | Mise en place de SPF, DKIM et DMARC |
+| Menace                                 | Probabilité | Impact | Estimation du risque | Contre-mesure                                             |
+|:--------------------------------------:|:-----------:|:------:|:--------------------:|:---------------------------------------------------------:|
+| Dénie de Service (DDOS)                | Moyenne     | Fort   | Elevé                |RDP (5.)                                                   |
+| Accès au service en tant que root      | Moyenne     | Fort   | Elevé                | gestion des accès grâce à la sécurisation du vps          |
+| Faille de confidentialité              | Moyenne     | Moyen  | Moyen                | Mise en place de TLS pour SMTP et IMAP                    |                                          |
+| Intégrité des données                  | Haute       | Fort   | Elevé                | TLS, signature DKIM, et SPF                               |
+| Spam                                   | Haute       | Fort   | Très élevé           | DMARC et SpamAssassin                                     |
 
 # 4.Contre-mesures :
 
@@ -128,6 +149,8 @@ Le serveur utilisé, étant externe, rend le communication dépendant d’intern
 # 5. Maintenance à long terme :
 
   - Mise en place de mise à jour régulière
+
+ - Mise en place d'un CDN ou d'un service anti-DDoS tel que Cloudflare
 
   - Revoir régulièrement les politiques de sécurité
   

@@ -29,19 +29,6 @@ Les réseaux Docker, comme ceux séparant Nginx, PHP et la base de données, doi
 
 Les images utilisées pour les conteneurs sont toutes les dernières versions disponibles, ce qui est en soi une bonne pratique de sécurité. Cependant, il est important de notifier que l'image du serveur DNS n'est pas la dernière disponible, ce qui peut présenter des risques de sécurité.
 
-### 2.2 **Configurations de sécurité :**
-
-   - Pour la base de données, un sous-réseau distinct a été créé pour que seul le serveur PHP puisse y accéder, empêchant ainsi Nginx d'y accéder directement. De plus, l'utilisateur root de la base de données est désactivé, et le nouvel utilisateur woodytoys n'a accès à la base de données qu'en lecture seule.
-   
-   - Pour la partie web, toutes les requêtes sur le port 80 sont redirigées vers le port 443 pour garantir une connexion sécurisée via HTTPS. Le site web est certifié HTTPS grâce à Let's Encrypt, certifiant également le nom de domaine.
-   
-   - Pour le serveur DNS, DNSSEC (cryptographie asymétrique) a été mis en place pour renforcer la sécurité des résolutions DNS.
-   
-   - Pour le VPS, un pare-feu a été configuré, le mot de passe pour se connecter a été désactivé, Fail2Ban a été installé comme mesure de prévention des attaques par force brute, et l'authentification par clé RSA a été mise en place pour SSH. De plus, l'utilisateur root a été désactivé et de nouveaux utilisateurs ont été créés.
-   
-   - Pour le serveur de messagerie, SpamAssassin a été activé, Let's Encrypt a été configuré dans le fichier .env, et des signatures DKIM, SPF et DMARC ont été mises en place dans le DNS. Des journaux ont été activés pour tous les services.
-
-
 ### 2.3 **Derniers rapports de sécurité des images :**
 
    - Nginx: [Rapport de sécurité](https://snyk.io/test/docker/nginx)
@@ -60,7 +47,7 @@ Le serveur utilisé, étant externe, rend le communication dépendant d’intern
  * Electrique
 
 
-  - Pour l’instant, notre vps est bien protégé mais il y a encore à plusieurs éléments. Il peu être victime faire DDOS par exemple (Déni de service), par exemple et dans ce cas toute l’infrastructure chuterais. Comme tout ne tiens que sur un vps, en cas de problème chez ovh tout pourrait être perdu en une fois.
+  - Pour l’instant, notre vps est bien protégé mais il y a encore à plusieurs éléments. Il peu être victime faire DDOS par exemple (Déni de service) et dans ce cas toute l’infrastructure chuterais. Comme tout ne tiens que sur un vps pour l'instant, en cas de problème chez ovh tout pourrait être perdu en une fois.
 
    - Ensuite, si par erreurs nous laissons des failles dans notre page web permettant par exemple à quelqu’un d’injecter du code malicieux il pourrait récupérer des données sensibles d’utilisateurs par exemple en récupérant les cookies.
 
@@ -91,24 +78,41 @@ Le serveur utilisé, étant externe, rend le communication dépendant d’intern
    - faire en sorte que l'endroit ou est hébergé le vps soit un lieu sécurisé tel que chez OVH où est logé notre server.
 
 #4.3 **Éléments informatiques :**
-   - Pour contrer les attaques par injection SQL sur la base de données, désactiver l'utilisateur root et mettre en place un système d'utilisateurs avec des privilèges strictes.
-   - En réponse aux attaques DDoS sur le serveur Web, investir dans un service anti-DDoS ou un CDN pour atténuer les attaques et maintenir la disponibilité des services.
-   - Pour contrer les vulnérabilités du logiciel Nginx, mettre en place des processus de mise à jour réguliers et surveiller activement la sécurité du logiciel.
-   - Pour contrer les vulnérabilités du serveur DNS, maintenir une politique stricte de mise à jour du logiciel et configurer le DNS de manière sécurisée pour éviter les attaques telles que le cache poisoning et l'id spoofing.
-   - Pour contrer le mail spoofing et le détournement du serveur de messagerie, instaurer des mécanismes de protection tels que SPF, DKIM et DMARC, et surveiller régulièrement les activités suspectes sur le serveur de messagerie grâce au logs.
-   - Les vulnérabilités « zero-day » ne peuvent pas être mis d’écart pour certain logiciel et services installé, voir le système d’exploitation même. Vous pouvez trouver ici une présentation général de ce qu’est une faille « zero-day » : https://www.hpe.com/be/fr/what-is/zero-day-vulnerability.html
 
-### 5. Amélioration continue :
+**VPS :**
 
-5.1 **Veille technologique :**
-   - faire des recherches régulière sur les potentielles nouvelles menaces et les vulnérabilités découvertes dans les logiciels et les systèmes utilisés.
-   - Suivre les nouveaux patch de sécurité et les recommandations des fournisseurs de logiciels pour appliquer rapidement les mises à jour nécessaires et en cas de problème aller sur des forum de la communauté pour demandé de l'aide.
+   - Configuration d'un pare-feu
+   - Désactivation du mot de passe pour se connecter et l'authentification par clé RSA a été mise en place pour SSH
+   - Fail2Ban a été installé comme mesure de prévention des attaques par force brute
+   - L'utilisateur root a été désactivé et de nouveaux utilisateurs ont été créés.
 
-5.2 **Analyse du fonctionnement quotidien :**
-   - Surveiller régulièrement que toute l'infrastructure est opérationnelle, y compris les logs, les alertes de sécurité et les performances du réseau.
-   - Analyser les incidents de sécurité qui ont lieu dans le monde pour identifier les tendances, les faiblesses et les lacunes dans les contre-mesures existantes.
+**DNS :**
 
-5.4 **Adaptation des processus et contre-mesures :**
-   - Revoir régulièrement les politiques de sécurité, les procédures et ce que vous avez lors des derniers incidents.
-   - Mettre à jour les configurations de sécurité et les règles de pare-feu.
-   - Effectuer des pentestes régulièrement.
+   - mMse en place du DNSSEC (cryptographie asymétrique) pour renforcer la sécurité des résolutions DNS.
+
+**NGINX :**   
+
+   - Toutes les requêtes sur le port 80 sont redirigées vers le port 443 pour garantir une connexion sécurisée via HTTPS
+   - Le site web est certifié HTTPS grâce à Let's Encrypt, certifiant également le nom de domaine.
+**MARIADB :** 
+   
+   - Pour la base de données, un sous-réseau distinct a été créé pour que seul le serveur PHP puisse y accéder, empêchant ainsi Nginx d'y accéder directement
+   - Le php se connecte non pas au root, mais à un nouvel utilisateur qui n'a accès à la base de données qu'en lecture
+   
+**MAIL :** 
+
+   - Pour le serveur de messagerie, SpamAssassin a été activé
+   - Let's Encrypt a été configuré dans le fichier .env
+   - Les signatures DKIM, SPF et DMARC ont été mises en place dans le DNS
+   - Mise en place des logs
+
+#4.4 ** À mettre en place :**
+
+  - Mise en place d'un Disaster Recovery Plan grâce à :
+                    * de la haute disponibilité
+                    * de la redondance des infrastructures
+                    * du load balancing
+
+
+### 5. Maintenance à long terme :
+

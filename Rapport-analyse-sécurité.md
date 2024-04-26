@@ -8,7 +8,7 @@ Ci-dessus vous pouvez voir le schéma de notre infrastructure.
 
 ### FireWall
 
-nous avons placer un firewall avec `ufw` dans notre dans notre vps ne laissant passé que le port `49153` permettant de connecter en ssh depuis un utilisateur à distance à l'ip du vps `54.37.8.12`
+nous avons placer un firewall avec `ufw` dans notre dans notre vps ne laissant passé que le port `49153` permettant de connecter en SSH depuis un utilisateur à distance à l'ip du vps `54.37.8.12`
 
 ### Ports publique
 
@@ -150,7 +150,7 @@ Le serveur utilisé, étant externe, rend le communication dépendant d’intern
    - Configuration d'un pare-feu grâce à ´ufw´ est la première étape permettant de garantir le contrôle d'accès des vps
    - Désactivation du mot de passe pour se connecter et mise en place de l'authentification par clé RSA  pour SSH permet lui aussi de garantir le contrôle d'accès aux vps
    - `Fail2Ban` a été installé comme mesure de prévention des attaques par brute force
-   - Nous avons changé le port par défaut de connection avec `ssh ` pour éviter d'être trop spamer par les tentative de connection
+   - Nous avons changé le port par défaut de connection avec `SSH` pour éviter d'être trop spamer par les tentative de connection
    - L'utilisateur root a été désactivé et de nouveaux utilisateurs ont été créés à plus faible privilèges pour garantir la sécurité des service en cas d'intrusion dans les vps.
 
 ### DNS :
@@ -192,7 +192,7 @@ Le serveur utilisé, étant externe, rend le communication dépendant d’intern
   * mise en place redondance des infrastructures
   * mise en place du load balancing
 
-  - Tester tout les 3 mois environ le `DRP `
+  - Tester tout les 3 mois environ le `DRP`
 
 
 

@@ -74,20 +74,20 @@ Le serveur utilisé, étant externe, rend le communication dépendant d’intern
 ### 4.Contre-mesures :
 
 #4.1 **Personnes :**
-   - Former les utilisateurs  du vps à reconnaître et à réagir aux risques les plus critiques, tels que la perte physique du VPS et les vulnérabilités du serveur de messagerie, en insistant sur les procédures d'urgence et les meilleures pratiques de sécurité.
+   - Former les utilisateurs du vps à reconnaître et à réagir aux risques les plus critiques, tels que la perte physique du VPS et les vulnérabilités du serveur de messagerie, en insistant sur les procédures d'urgence et les meilleures pratiques de sécurité.
 
 #4.2 **Éléments physiques :**
-   - faire en sorte que l'endroit ou est hébergé le vps soit un lieu sécurisé tel que chez OVH où est logé notre server.
+   - faire en sorte que l'endroit où est hébergé les vps soit un lieu sécurisé tel que chez OVH où est logé nos servers actuellemnt.
 
 #4.3 **Éléments informatiques :**
 
 **VPS :**
 
-   - Configuration d'un pare-feu grâce à ´ufw´
-   - Désactivation du mot de passe pour se connecter et mise en place de l'authentification par clé RSA  pour SSH
+   - Configuration d'un pare-feu grâce à ´ufw´ est la première étape permettant de garantir le contrôle d'accès des vps
+   - Désactivation du mot de passe pour se connecter et mise en place de l'authentification par clé RSA  pour SSH permet lui aussi de garantir le contrôle d'accès aux vps
    - Fail2Ban a été installé comme mesure de prévention des attaques par force brute
-   - Nous avons changé le port par défaut de connection avec ssh pour éviter d'être trop spamer
-   - L'utilisateur root a été désactivé et de nouveaux utilisateurs ont été créés.
+   - Nous avons changé le port par défaut de connection avec ssh pour éviter d'être trop spamer par les tentative de connection
+   - L'utilisateur root a été désactivé et de nouveaux utilisateurs ont été créés à plus faible privilèges pour garantir la sécurité des service en cas d'intrusion dans les vps.
 
 **DNS :**
 
@@ -97,9 +97,10 @@ Le serveur utilisé, étant externe, rend le communication dépendant d’intern
 
    - Toutes les requêtes sur le port 80 sont redirigées vers le port 443 pour garantirLa sécurisation des communications via HTTPS
    - Le site web est certifié HTTPS grâce à Let's Encrypt, certifiant également le nom de domaine.
+
 **MARIADB :** 
    
-   - un sous-réseau distinct a été créé pour que seul le serveur PHP puisse accéder à la base de données, empêchant ainsi Nginx d'y accéder directement à la base de données, protégeant des injections SQL
+   - un sous-réseau distinct a été créé pour que seul le serveur PHP puisse accéder à la base de données (cela permet l'isolation des service), empêchant ainsi Nginx d'y accéder directement à la base de données, protégeant des potentiel injections SQL
    - Le php permet de se connecter non pas au root, mais seulement à un utilisateur qui n'a les droit que pour lire la base de donnée, assurant la sécurité des données
    - Mise en place d'une backup de la base de donnée en cas de perte de données massive
 
@@ -117,11 +118,14 @@ Le serveur utilisé, étant externe, rend le communication dépendant d’intern
   - Mise en place de mise à jour régulière
 
   - Revoir régulièrement les politiques de sécurité
+  
+  - Vérifier que le renouvellement des certificats par let's Encrypte ce fait bien régulièrement
 
-  - Mise en place d'un Disaster Recovery Plan grâce à :
-  * de la haute disponibilité
-  * de la redondance des infrastructures
-  * du load balancing
+  - Mise en place d'un Disaster Recovery Plan :
+  * mise en place redondance des infrastructures
+  * mise en place du load balancing
+
+  - Tester tout les 3 mois environ le DRP 
 
 
 

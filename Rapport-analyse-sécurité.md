@@ -90,7 +90,7 @@ Le serveur utilisé, étant externe, rend le communication dépendant d’intern
 
 **DNS :**
 
-   - Mise en place du DNSSEC (cryptographie asymétrique) pour renforcer la sécurité des résolutions DNS. Cela protège de l' ´ID Spoofing´ et ´Cache Poisoning´
+   - Mise en place du DNSSEC (cryptographie asymétrique) pour renforcer la sécurité des résolutions DNS. Cela protège directement de l' `ID Spoofing` et `Cache Poisoning`
 
 **NGINX :**   
 

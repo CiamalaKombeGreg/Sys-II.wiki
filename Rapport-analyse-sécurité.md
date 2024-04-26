@@ -39,25 +39,40 @@ Les images utilisées pour les conteneurs sont toutes les dernières versions di
 
 ## 2.4 Potentielle faille de sécurité dans l'infrastructure :
 
-  - Premièrement, dû au faite que nous utilisons un serveur privée distant pour l’infrastructure, tous problèmes revenant du physique relève de OVH. Cela nous rend dépend du matériel, de l’état physique, du milieu météorologique et de la configuration apporté par le service OVH sur notre serveur.
+### 2.4.1 Infrastructure
+  - Dû au faite que nous utilisons un serveur privée distant pour l’infrastructure, tous problèmes revenant du physique relève de OVH. Cela nous rend dépend du matériel, de l’état physique, du milieu météorologique et de la configuration apporté par le service OVH sur notre serveur.
 
 Le serveur utilisé, étant externe, rend le communication dépendant d’internet. On pourrait se retrouver dans des cas concrets de panne :
  * Réseau
  * Matériel
  * Electrique
 
+### 2.4.2 VPS 
+- **Dénie de Service (DDOS)** : C'est une attaque par déni de service qui à pour but de rendre indisponible un service en noyant la cible de requêtes.
+- **Bruteforce** : C'est une attaque qui vise à deviner les identifiants de connexion d'un hote en essayant une multitude combinaisons de noms d'utilisateur et de mots de passe.
+- **Intégrité des hôtes** : Cette menace concerne la compromission de l'intégrité des utilisateurs ayant accès aux VPS.
 
-  - Pour l’instant, notre vps est bien protégé mais il y a encore à plusieurs éléments. Il peu être victime faire DDOS par exemple (Déni de service) et dans ce cas toute l’infrastructure chuterais. Comme tout ne tiens que sur un vps pour l'instant, en cas de problème chez ovh tout pourrait être perdu en une fois.
+### 2.4.3 DNS 
+- **Accès au service en tant que root** : Si un utilisateur malveillant parvient à accéder au service DNS en tant que root, il a la capacité de compromettre l'intégrité et la disponibilité du système DNS.
+- **ID Spoofing** : L'usurpation d'identité (ID spoofing)  permet à un attaquant de se faire passer pour un serveur DNS légitime.
+- **Cache Poisoning** : Cela consiste à introduire des enregistrements DNS falsifiés dans le cache d'un serveur DNS.
 
-   - Ensuite, si par erreurs nous laissons des failles dans notre page web permettant par exemple à quelqu’un d’injecter du code malicieux il pourrait récupérer des données sensibles d’utilisateurs par exemple en récupérant les cookies.
+### 2.4.4 WEB
+- **Dénie de Service (DDOS)** : C'est une attaque par déni de service qui à pour but de rendre indisponible un service en noyant la cible de requêtes.
+- **Accès au service en tant que root** : Si un utilisateur malveillant parvient à accéder au server NGINX en tant que root, il a la capacité de compromettre l'intégrité et la disponibilité du service web complet.
+- **Attaque par injection** : Cela consiste à injecter du code malveillant dans les champs de saisie des formulaires ou les paramètres d'URL d'une application web.
+- **Faille cryptographique** : Si nos site web utilise des protocoles de cryptage faibles, cela peut rendre les communications vulnérables à l'interception.
+- **Altération et violation des données** : Si les données stockées sur le serveur web sont compromises, cela peut conduire à la divulgation non autorisée d'informations sensibles.
+- **Injection SQL** : L'injection SQL est une technique utilisée pour exploiter les vulnérabilités des applications web.
 
-   - Un autre potentiel problème c’est qu’il n’y a aucun cryptage des données se trouvant dans Mariadb ne permettant pas de protéger les datas en case de voles. De Plus, les mots de passe et noms d'utilisateur pour la base de données sont malheureusement en clair dans le fichier .env, ce qui représente un risque de sécurité.
+### 2.4.5 MAIL
+- **Dénie de Service (DDOS)** : C'est une attaque par déni de service qui à pour but de rendre indisponible un service en noyant la cible de requêtes.
+- **Accès au service en tant que root** : Si un utilisateur malveillant parvient à accéder au service MAIL en tant que root, il a la capacité de compromettre l'intégrité et la disponibilité du système de MAIL.
+- **Faille de confidentialité** : Une faille pareil dans le service de messagerie peut permettre à un attaquant d'accéder, de lire ou de modifier des e-mails sensibles.
 
-   - On peut aussi cité menaces typiques d'un DNS c'est à dire l'ID spoofing, le DDOS, le cache poisoning et le tunneling DNS.
+### 2.4.6 Autre
 
-   - De même que pour le serveur mail, qui peut être utilisé pour du Spam, Phishing, Spoofing, et pourrait être lui aussi victime de DDOS
-
-   -Les vulnérabilités « zero-day » ne peuvent pas être mis à l’écart pour certain logiciel et services installé, voir mêm pour le système d’exploitation. Vous pouvez trouver ici une présentation général de ce qu’est une faille « zero-day » : https://www.hpe.com/be/fr/what-is/zero-day-vulnerability.html
+   - Les vulnérabilités « zero-day » ne peuvent pas être mis à l’écart pour certain logiciel et services installé, voir mêm pour le système d’exploitation. Vous pouvez trouver ici une présentation général de ce qu’est une faille « zero-day » : https://www.hpe.com/be/fr/what-is/zero-day-vulnerability.html
 
 # 3. Analyse des risque :
 

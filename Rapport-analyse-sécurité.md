@@ -114,7 +114,7 @@ Le serveur utilisé, étant externe, rend le communication dépendant d’intern
 
 ## 4.3 Éléments informatiques :
 
-# VPS :
+### VPS :
 
    - Configuration d'un pare-feu grâce à ´ufw´ est la première étape permettant de garantir le contrôle d'accès des vps
    - Désactivation du mot de passe pour se connecter et mise en place de l'authentification par clé RSA  pour SSH permet lui aussi de garantir le contrôle d'accès aux vps
@@ -122,7 +122,7 @@ Le serveur utilisé, étant externe, rend le communication dépendant d’intern
    - Nous avons changé le port par défaut de connection avec ssh pour éviter d'être trop spamer par les tentative de connection
    - L'utilisateur root a été désactivé et de nouveaux utilisateurs ont été créés à plus faible privilèges pour garantir la sécurité des service en cas d'intrusion dans les vps.
 
-# DNS :
+### DNS :
 
    - Mise en place du DNSSEC (cryptographie asymétrique) pour renforcer la sécurité des résolutions DNS. Cela protège directement de l' `ID Spoofing` et du `Cache Poisoning`
 

@@ -2,11 +2,11 @@
 
 ![netPNG](https://github.com/CiamalaKombeGreg/Sys-II/assets/115943634/e723e17f-f289-4352-a2e6-1988f264c3b5)
 
-## 1.1 Serveur VPS :
+## 1.2 Serveur VPS :
 
 Les serveurs VPS constituent l'infrastructure principale hébergeant tous les conteneurs Docker. Il est impératif de garantir sa sécurité contre tout accès non autorisé.
 
-## 1.2 Conteneurs Docker :
+## 1.3 Conteneurs Docker :
 
 Chaque conteneur Docker représente un bien à protéger :
 - **Nginx :** Serveur Web hébergeant des sites web.
@@ -15,11 +15,11 @@ Chaque conteneur Docker représente un bien à protéger :
 - **Base de données (DB) :** Stockant des données sensibles.
 - **Serveur PHP :** Exécutant des applications web dynamiques.
 
-## 1.3 Données :
+## 1.4 Données :
 
 Les données stockées dans la base de données ainsi que les e-mails et les informations de configuration du serveur de messagerie sont des biens critiques à protéger.
 
-## 1.4 Réseaux Docker :
+## 1.5 Réseaux Docker :
 
 Les réseaux Docker, comme ceux séparant Nginx, PHP et la base de données, doivent être sécurisés pour limiter l'accès non autorisé entre les conteneurs. Il en advient de positionner la base de donner dans une zone réseau non-accessible par le public, certains serveurs devront pour leur cas être positionner dans une DMZ (Zone démilitarisé).
 

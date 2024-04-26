@@ -16,7 +16,7 @@ en rouge vous pouvez voir chacun des ports publié pour chacun des containers
 
 ### FireWall
 
-nous avons placer un firewall avec ´ufw´ dans notre dans notre vps ne laissant passé que le port ´49153´ permettant de connecter en ssh depuis un utilisateur à distance
+nous avons placer un firewall avec `ufw` dans notre dans notre vps ne laissant passé que le port `49153` permettant de connecter en ssh depuis un utilisateur à distance
 
 ## 1.2 Serveur VPS :
 

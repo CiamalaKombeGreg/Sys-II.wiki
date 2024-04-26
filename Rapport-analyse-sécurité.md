@@ -71,13 +71,13 @@ Le serveur utilisé, étant externe, rend le communication dépendant d’intern
 
 ### 4.Contre-mesures :
 
-#4.1 **Personnes :**
+# 4.1 **Personnes :**
    - Former les utilisateurs  du vps à reconnaître et à réagir aux risques les plus critiques, tels que la perte physique du VPS et les vulnérabilités du serveur de messagerie, en insistant sur les procédures d'urgence et les meilleures pratiques de sécurité.
 
-#4.2 **Éléments physiques :**
+# 4.2 **Éléments physiques :**
    - faire en sorte que l'endroit ou est hébergé le vps soit un lieu sécurisé tel que chez OVH où est logé notre server.
 
-#4.3 **Éléments informatiques :**
+# 4.3 **Éléments informatiques :**
 
 **VPS :**
 
@@ -106,7 +106,7 @@ Le serveur utilisé, étant externe, rend le communication dépendant d’intern
    - Les signatures DKIM, SPF et DMARC ont été mises en place dans le DNS
    - Mise en place des logs
 
-#4.4 ** À mettre en place :**
+# 4.4 ** À mettre en place :**
 
   - Mise en place d'un Disaster Recovery Plan grâce à :
                     * de la haute disponibilité

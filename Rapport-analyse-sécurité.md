@@ -107,11 +107,10 @@ Le serveur utilisé, étant externe, rend le communication dépendant d’intern
    - Mise en place des logs
 
 ### 4.4 À mettre en place :
-
-  - Mise en place d'un Disaster Recovery Plan grâce à :
-                    * de la haute disponibilité
-                    * de la redondance des infrastructures
-                    * du load balancing
+ Mise en place d'un Disaster Recovery Plan grâce à :
+ - de la haute disponibilité
+ - de la redondance des infrastructures
+ - du load balancing
 
 
 # 5. Maintenance à long terme :

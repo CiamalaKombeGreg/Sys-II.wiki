@@ -2,6 +2,22 @@
 
 ![netPNG](https://github.com/CiamalaKombeGreg/Sys-II/assets/115943634/e723e17f-f289-4352-a2e6-1988f264c3b5)
 
+## 1.1 Schéma :
+
+Ci-dessus vous pouvez voir le schéma de notre infrastructure.
+
+### Subnet
+
+Vous remarquerez qu'en rose nous avons des subnet nommés. Chaque docker container à son propre subnet pour une raison d'isolation, mais grâce à un docker-compose.yml nous avons pu créer les subnets DB pour la database et NET pour le server web. Pour qu'il puissent communiqué nous avons  placer un container PHP se trouvant dans les deux subnets permettant de communiquer tout en restant isolé de façon sécurisé.
+
+### Ports publique
+
+en rouge vous pouvez voir chacun des ports publié pour chacun des containers
+
+### FireWall
+
+nous avons placer un firewall avec ´ufw´ dans notre dans notre vps ne laissant passé que le port ´49153´ permettant de connecter en ssh depuis un utilisateur à distance
+
 ## 1.2 Serveur VPS :
 
 Les serveurs VPS constituent l'infrastructure principale hébergeant tous les conteneurs Docker. Il est impératif de garantir sa sécurité contre tout accès non autorisé.

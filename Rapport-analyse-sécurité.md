@@ -37,7 +37,7 @@ Les images utilisées pour les conteneurs sont toutes les dernières versions di
    - MariaDB: [Rapport de sécurité](https://snyk.io/test/docker/mariadb)
 
 
-## 2.4 **Potentielle faille de sécurité dans l'infrastructure :**
+### 2.4 **Potentielle faille de sécurité dans l'infrastructure :**
 
   - Premièrement, dû au faite que nous utilisons un serveur privée distant pour l’infrastructure, tous problèmes revenant du physique relève de OVH. Cela nous rend dépend du matériel, de l’état physique, du milieu météorologique et de la configuration apporté par le service OVH sur notre serveur.
 
@@ -61,7 +61,7 @@ Le serveur utilisé, étant externe, rend le communication dépendant d’intern
 
 # 3. **Analyse des risque :**
 
-* DNS
+### 3.1 DNS
 
 | Menace                     | Probabilité | Impact | Estimation du risque | Contre-mesure              |
 |:--------------------------:|:-----------:|:------:|:--------------------:|:--------------------------:|
@@ -83,15 +83,15 @@ Le serveur utilisé, étant externe, rend le communication dépendant d’intern
 | 6  | Vulnérabilités du serveur DNS | Faible | Élevé | Moyen | Mises à jour régulières et configuration sécurisée |
 | 7  | Mail Spoofing (faux email) | Moyenne | Élevé | Élevé | Mise en place de SPF, DKIM et DMARC |
 
-### 4.Contre-mesures :
+# 4.Contre-mesures :
 
-#4.1 **Personnes :**
+### 4.1 **Personnes :**
    - Former les utilisateurs du vps à reconnaître et à réagir aux risques les plus critiques, tels que la perte physique du VPS et les vulnérabilités du serveur de messagerie, en insistant sur les procédures d'urgence et les meilleures pratiques de sécurité.
 
-#4.2 **Éléments physiques :**
+### 4.2 **Éléments physiques :**
    - faire en sorte que l'endroit où est hébergé les vps soit un lieu sécurisé tel que chez OVH où est logé nos servers actuellemnt.
 
-#4.3 **Éléments informatiques :**
+### 4.3 **Éléments informatiques :**
 
 **VPS :**
 
@@ -125,7 +125,7 @@ Le serveur utilisé, étant externe, rend le communication dépendant d’intern
    - DMARC à été intégrer dans le DNS pour publier notre politique de gestion des mail
    - Mise en place des logs pour le server
 
-### 5. Maintenance à long terme :
+# 5. Maintenance à long terme :
 
   - Mise en place de mise à jour régulière
 
@@ -133,7 +133,7 @@ Le serveur utilisé, étant externe, rend le communication dépendant d’intern
   
   - Vérifier que le renouvellement des certificats par let's Encrypte ce fait bien régulièrement
 
-# Disaster Recovery Plan (RDP) grâce à de la high availability et high scalability:
+### Disaster Recovery Plan (RDP) grâce à de la high availability et high scalability:
 
   * mise en place redondance des infrastructures
   * mise en place du load balancing

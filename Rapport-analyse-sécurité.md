@@ -61,6 +61,18 @@ Le serveur utilisé, étant externe, rend le communication dépendant d’intern
 
 # 3. **Analyse des risque :**
 
+* DNS
+
+| Menace                     | Probabilité | Impact | Estimation du risque | Contre-mesure              |
+|:--------------------------:|:-----------:|:------:|:--------------------:|:--------------------------:|
+| ID spoofing                | Faible      | Fort   | Moyen                | DNSSEC                     |
+| Cache Poisoning            | Faible      | Fort   | Moyen                | DNSSEC                     |
+| Denie de Service (DDOS)    | Moyenne     | Fort   | Elevé                | RDP (5)                    |
+
+
+
+
+
 | \# | Menace | Probabilité | Impact | Estimation du risque | Contre-mesure |
 |:--:|:------:|:-----------:|:------:|:-------------------:|:-------------:|
 | 1  | Perte physique du VPS | Faible | Élevé | Élevé | Redondance du VPS dans d'autres lieux |
@@ -121,7 +133,8 @@ Le serveur utilisé, étant externe, rend le communication dépendant d’intern
   
   - Vérifier que le renouvellement des certificats par let's Encrypte ce fait bien régulièrement
 
-  - Mise en place d'un Disaster Recovery Plan :
+# Disaster Recovery Plan (RDP) grâce à de la high availability et high scalability:
+
   * mise en place redondance des infrastructures
   * mise en place du load balancing
 

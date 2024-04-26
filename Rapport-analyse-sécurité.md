@@ -2,7 +2,7 @@
 
 ![safe](https://github.com/CiamalaKombeGreg/Sys-II/assets/115943634/30539714-c670-46f2-948c-7613143a5cff)
 
-### 1.1 **Serveur VPS** :
+## 1.1 **Serveur VPS** :
 
 Le serveur VPS constitue l'infrastructure principale hébergeant tous les conteneurs Docker. Il est impératif de garantir sa sécurité contre tout accès non autorisé.
 

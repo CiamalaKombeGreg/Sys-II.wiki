@@ -4,7 +4,7 @@
 
 ## 1.1 Serveur VPS :
 
-Le serveur VPS constitue l'infrastructure principale hébergeant tous les conteneurs Docker. Il est impératif de garantir sa sécurité contre tout accès non autorisé.
+Les serveurs VPS constituent l'infrastructure principale hébergeant tous les conteneurs Docker. Il est impératif de garantir sa sécurité contre tout accès non autorisé.
 
 ## 1.2 Conteneurs Docker :
 

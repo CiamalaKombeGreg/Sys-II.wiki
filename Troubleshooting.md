@@ -1,1 +1,30 @@
-test
+# Échec de la Migration vers HTTPS
+
+## Observation de la Problématique 
+
+Lors de la mise en place de notre service web, nous avons réussi à mettre en ligne notre page en http. Par contre, nous avons rencontré des difficulté à passer notre site web en https. La page ne fait que chargé en boucle et ne trouve pas la page au lieu de s'affiché correctement.
+
+
+## Analyse du Problème et Théorie sur ses Origines
+
+Sachant que le site ne fait que chargé en boucle et que le server Nginx fonctionne toujours même après avoir redémarré, nous pouvons en déduire que ce n'est pas du à une mauvaise configuration de certbot, aussi non il ne ferait que s'afficher en HTTP. D'après les observation j'ai émis deux différentes hypothèse:
+
+* À cause d'une mauvaise manipulation, cela pourrait être un problème au niveau du nom du site mal configurer dans le fichier de zone du DNS.
+* Il se peut qu'il y ait un problème au  niveau de la publication des port.
+
+### DIG
+
+Nous tentons premièrement de vérifier si ce n'est pas un problème au niveau du DNS, avec la commande `DIG`
+
+![dig](https://github.com/CiamalaKombeGreg/Sys-II/assets/115943634/c627700f-9dcd-4c3d-ac94-745ae24ac10c)
+
+Nous Pouvons voir j'ai bien une réponse à ma Query qui est correcte et donc que le problème ne vient pas de là.
+Après vérification, cela ne viens pas non plus d'un oubli d'incrémentation après avoir fait une modification dans le fichier de zone.
+
+### Docker Logs Container
+
+Cette fois-ci, Nous pensons que le problème ne peut venir que du Nginx, alors pour avoir plus d'information nous utilisons la commande ´docker logs web_projet-nginx_1´ pour avoir accès aux log docker de notre container nginx.
+
+
+
+

@@ -23,7 +23,7 @@ Après vérification, cela ne viens pas non plus d'un oubli d'incrémentation ap
 
 ### Docker Logs Container
 
-Cette fois-ci, Nous pensons que le problème ne peut venir que du Nginx, alors pour avoir plus d'information nous utilisons la commande `docker logs web_projet-nginx_1` après avoir tenté plusieurs fois de rentré dans le site blog.l1-7.ephec-ti.be qui s'affiche et www.l1-7.ephec-ti.be qui ne s'affiche pas pour avoir accès aux log docker de notre container Nginx. Nous observons des résultat étrange : 
+Cette fois-ci, Nous pensons que le problème ne peut venir que du Nginx, alors pour avoir plus d'information nous utilisons la commande `docker logs web_projet-nginx_1` après avoir tenté plusieurs fois de rentré dans le site http://blog.l1-7.ephec-ti.be qui s'affiche et www.l1-7.ephec-ti.be qui ne s'affiche pas pour avoir accès aux log docker de notre container Nginx. Nous observons des résultat étrange : 
  
 ![blog](https://github.com/CiamalaKombeGreg/Sys-II/assets/115943634/b0762db5-94a4-49b7-884d-d4954d0a554d)
 

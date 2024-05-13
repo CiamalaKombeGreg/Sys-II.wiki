@@ -45,7 +45,11 @@ Nous arrêtons directement le docker-compose.yml avec la commande `docker-compos
 * Après :
 ![apres](https://github.com/CiamalaKombeGreg/Sys-II/assets/115943634/4f77bbea-f8b4-41d4-9c73-133066399b5c)
 
-Et maintenant lorsque nous faisons à nouveau un `un docker-compose up` et un `docker container ls` ou bien `docker ps` nous voyons bien que le port est 443 est aussi publié. Maintenant, lorsque nous recherchons `www.l1-7.ephec-ti.be`, nous avons une page HTTPS qui s'affiche.
+Et maintenant lorsque nous faisons à nouveau un `un docker-compose up` et un `docker container ls` ou bien `docker ps` nous voyons bien que le port est 443 est aussi publié.
+
+![good443](https://github.com/CiamalaKombeGreg/Sys-II/assets/115943634/978f5af7-5ced-4975-8094-b3ff471edf7d)
+
+ Maintenant, lorsque nous recherchons `www.l1-7.ephec-ti.be`, nous avons une page HTTPS qui s'affiche.
 
 
 

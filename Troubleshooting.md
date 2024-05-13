@@ -23,7 +23,28 @@ Après vérification, cela ne viens pas non plus d'un oubli d'incrémentation ap
 
 ### Docker Logs Container
 
-Cette fois-ci, Nous pensons que le problème ne peut venir que du Nginx, alors pour avoir plus d'information nous utilisons la commande ´docker logs web_projet-nginx_1´ pour avoir accès aux log docker de notre container nginx.
+Cette fois-ci, Nous pensons que le problème ne peut venir que du Nginx, alors pour avoir plus d'information nous utilisons la commande `docker logs web_projet-nginx_1` pour avoir accès aux log docker de notre container nginx. Nous observons des résultat étrange :  
+
+
+
+### Docker PS
+
+Avec la commande `docker ps` ou `docker container ls` nous voyons directement les ports ouvert  des container et nous réalisons directement que le 443 n'est pas ouvert et que c'est donc pour cela que notre site ne s'affiche pas en HTTPS.
+
+![ps 443](https://github.com/CiamalaKombeGreg/Sys-II/assets/115943634/2c9ff341-c6f7-4bcb-b29b-b3536bfd5a79)
+
+## Résolution de la Problématique 
+
+Nous arrêtons directement le docker-compose.yml avec la commande `docker-compose down` et nous modifions directement dans la configuration pour publié le port 443 du server web. 
+
+* Avant :
+![avant](https://github.com/CiamalaKombeGreg/Sys-II/assets/115943634/3ad984e6-c663-457a-acb9-88f6f55e244b)
+
+* Après :
+![apres](https://github.com/CiamalaKombeGreg/Sys-II/assets/115943634/4f77bbea-f8b4-41d4-9c73-133066399b5c)
+
+Et maintenant lorsque nous faisons à nouveau un `un docker-compose up` et un `docker container ls` ou bien `docker ps` nous voyons bien que le port est 443 est aussi publié. Maintenant, lorsque nous recherchons `www.l1-7.ephec-ti.be`, nous avons une page HTTPS qui s'affiche.
+
 
 
 

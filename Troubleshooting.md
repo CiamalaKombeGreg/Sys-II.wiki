@@ -29,9 +29,23 @@ Cette fois-ci, Nous pensons que le problème ne peut venir que du Nginx, alors p
 
 nous ne voyons que les requêtes pour blog et aucune pour www ce qui veux dire que le flux est comme bloqué quelque part.
 
+### Tshark
+
+De ce fait, nous avons décidé d'utilisé Tshark (la version ligne de commande de wireshark) pour faire une capture du flux de paquets entrant sur le port 80 et 443 pour voir ce qu'il se passait. Pour le port 80, nous utilisons la commande `sudo tshark -i eth0 -f "port 80"` et pour le port 443 nous utilisons la commande `sudo tshark -i eth0 -f "port 443"`
+
+* PORT 80 : 
+![80ouvert](https://github.com/CiamalaKombeGreg/Sys-II/assets/115943634/388b731f-3d6b-4cb7-8214-f8e58eef2d47)
+
+On peut observé que l'échange de paquets se fait correctement quand quand je vais sur http://blog.ephec-ti.be
+
+* PORT 443 : 
+![443fermer](https://github.com/CiamalaKombeGreg/Sys-II/assets/115943634/37d4d670-db3a-4e94-a76f-d9a1fbd43c20)
+
+Nous constatons qu'il y a un problème au niveau du flag `SYNC` et donc qu'il n'y a aucun flux de notre VPS qui passe vers le port 443 du server Nginx ou qui soit correctement redirigé du port 80 vers le port 443. 
+
 ### Docker PS
 
-Avec la commande `docker ps` ou `docker container ls` nous voyons directement les ports ouvert  des container et nous réalisons directement que le 443 n'est pas ouvert et que c'est donc pour cela que notre site ne s'affiche pas en HTTPS.
+Avec la commande `docker ps` ou `docker container ls` nous voyons directement les ports ouvert  des containers et nous réalisons directement que le 443 n'est pas publié et donc que c'est la cause directe à notre problème.
 
 ![ps 443](https://github.com/CiamalaKombeGreg/Sys-II/assets/115943634/2c9ff341-c6f7-4bcb-b29b-b3536bfd5a79)
 

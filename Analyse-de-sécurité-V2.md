@@ -20,7 +20,7 @@ On utilise donc ici, deux sous-réseuaux qui sont le sous-réseau du NET prenant
 
 ## 1.2 Serveur VPS :
 
-Les serveurs VPS constituent l'infrastructure principale hébergeant tous les conteneurs Docker. Il est impératif de garantir sa sécurité contre tout accès non autorisé.
+Les serveurs VPS constituent l'infrastructure principale hébergeant tous les conteneurs Docker. Il est impératif de garantir sa sécurité contre tout accès non autorisé. Plusieurs mesures peuvent être mise en place pour empêcher ces infractions (firewall, ssh,...).
 
 ## 1.3 Conteneurs Docker :
 
@@ -28,7 +28,7 @@ Chaque conteneur Docker représente un bien à protéger :
 - **Nginx :** Serveur Web hébergeant des sites web.
 - **Serveur DNS :** Assurant la résolution DNS pour l'infrastructure.
 - **Serveur de messagerie :** Gérant les e-mails pour le domaine.
-- **Base de données (DB) :** Stockant des données sensibles.
+- **Base de données (Maria DB) :** Stockant des données sensibles.
 - **Serveur PHP :** Exécutant des applications web dynamiques.
 
 ## 1.4 Données :

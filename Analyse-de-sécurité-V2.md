@@ -144,6 +144,8 @@ Le serveur utilisé, étant externe, rend le communication dépendant d’intern
 
 ## 4.1 Personnes :
    - Former les utilisateurs du vps à reconnaître et à réagir aux risques les plus critiques, tels que la perte physique du VPS et les vulnérabilités du serveur de messagerie, en insistant sur les procédures d'urgence et les meilleures pratiques de sécurité.
+    - Prévoir des listes de contrôles et de permissions pour tous membres ayant accès à l'infrastructure, un moyen efficace de controller des potentielles problèmes internes.
+    - S'assurer de disposer d'un agenda et d'un historique/logs aux niveau du VPS et mêmes des centenaires.
 
 ## 4.2 Éléments physiques :
    - faire en sorte que l'endroit où est hébergé les vps soit un lieu sécurisé tel que chez OVH où est logé nos servers actuellemnt.

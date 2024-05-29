@@ -92,7 +92,7 @@ Le serveur utilisé, étant externe, rend le communication dépendant d’intern
 
 ### 2.4.6 Autre
 
-   - Les vulnérabilités « zero-day » ne peuvent pas être mis à l’écart pour certain logiciel et services installé, voir même pour le système d’exploitation. Vous pouvez trouver ici une présentation général de ce qu’est une faille « zero-day » : https://www.hpe.com/be/fr/what-is/zero-day-vulnerability.html
+   - Les vulnérabilités « zero-day » sont des cas spéciales car ces derniers sont des failles de système et logiciel passé inaperçu dont aucun correctif ou défense n'a été mise en place pour le trouver, des failles qui sont même méconnues du fabricant et nécessite une approche plus complexe. Voici un lien vers une explication plus précise de ce problème : https://www.ibm.com/fr-fr/topics/zero-day
 
 # 3. Analyse des risque 
 

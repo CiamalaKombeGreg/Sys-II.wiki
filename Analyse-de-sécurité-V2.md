@@ -1,1 +1,195 @@
-Test
+# 1. Identification des biens à protéger
+
+![netPNG](https://github.com/CiamalaKombeGreg/Sys-II/assets/115943634/e723e17f-f289-4352-a2e6-1988f264c3b5)
+
+## 1.1 Schéma :
+
+Ci-dessus vous pouvez voir le schéma de notre infrastructure.
+
+### FireWall
+
+nous avons placer un firewall avec `ufw` dans notre dans notre vps ne laissant passé que le port `49153` permettant de connecter en SSH depuis un utilisateur à distance à l'ip du vps `54.37.8.12`
+
+### Ports publique
+
+En rouge vous pouvez voir chacun des ports publié pour chacun des containeurs
+
+### Subnet
+
+Vous remarquerez qu'en rose nous avons des subnet nommés. Chaque containeur docker  à son propre subnet pour une raison d'isolation, mais grâce à un fichier docker-compose.yml nous avons pu créer les subnets `DB` pour la database et `NET` pour le server web. Pour qu'il puissent communiqué nous avons  placer un containeur PHP se trouvant dans les deux subnets permettant de communiquer à la database tout en la gardant isolé de façon sécurisé.
+
+## 1.2 Serveur VPS :
+
+Les serveurs VPS constituent l'infrastructure principale hébergeant tous les conteneurs Docker. Il est impératif de garantir sa sécurité contre tout accès non autorisé.
+
+## 1.3 Conteneurs Docker :
+
+Chaque conteneur Docker représente un bien à protéger :
+- **Nginx :** Serveur Web hébergeant des sites web.
+- **Serveur DNS :** Assurant la résolution DNS pour l'infrastructure.
+- **Serveur de messagerie :** Gérant les e-mails pour le domaine.
+- **Base de données (DB) :** Stockant des données sensibles.
+- **Serveur PHP :** Exécutant des applications web dynamiques.
+
+## 1.4 Données :
+
+Les données stockées dans la base de données ainsi que les e-mails et les informations de configuration du serveur de messagerie sont des biens critiques à protéger.
+
+## 1.5 Réseaux Docker :
+
+Les réseaux Docker, comme ceux séparant Nginx, PHP et la base de données, doivent être sécurisés pour limiter l'accès non autorisé entre les conteneurs. Il en advient de positionner la base de donner dans une zone réseau non-accessible par le public, certains serveurs devront pour leur cas être positionner dans une DMZ (Zone démilitarisé).
+
+# 2. Vulnérabilités et menaces
+
+## 2.1 Versions des logiciels :
+
+Les images utilisées pour les conteneurs sont toutes les dernières versions disponibles, ce qui est en soi une bonne pratique de sécurité. Cependant, il est important de notifier que l'image du serveur DNS n'est pas la dernière disponible, ce qui peut présenter des risques de sécurité.
+
+## 2.3 Derniers rapports de sécurité des images :
+
+   - Nginx: [Rapport de sécurité](https://snyk.io/test/docker/nginx)
+   - Serveur de messagerie: [Rapport de sécurité](https://docker-mailserver.github.io/docker-mailserver/latest/config/security/understanding-the-ports/)
+   - PHP: [Rapport de sécurité](https://snyk.io/test/docker/php)
+   - MariaDB: [Rapport de sécurité](https://snyk.io/test/docker/mariadb)
+
+
+## 2.4 Potentielle faille de sécurité dans l'infrastructure :
+
+### 2.4.1 Infrastructure
+  - Dû au faite que nous utilisons un serveur privée distant pour l’infrastructure, tous problèmes revenant du physique relève de OVH. Cela nous rend dépend du matériel, de l’état physique, du milieu météorologique et de la configuration apporté par le service OVH sur notre serveur.
+
+Le serveur utilisé, étant externe, rend le communication dépendant d’internet. On pourrait se retrouver dans des cas concrets de panne :
+ * Réseau
+ * Matériel
+ * Electrique
+
+### 2.4.2 VPS 
+- **Dénie de Service (DDOS)** : C'est une attaque par déni de service qui à pour but de rendre indisponible un service en noyant la cible de requêtes.
+- **Bruteforce** : C'est une attaque qui vise à deviner les identifiants de connexion d'un hote en essayant une multitude combinaisons de noms d'utilisateur et de mots de passe.
+- **Intégrité des hôtes** : Cette menace concerne la compromission de l'intégrité des utilisateurs ayant accès aux VPS.
+
+### 2.4.3 DNS 
+- **Accès au service en tant que root** : Si un utilisateur malveillant parvient à accéder au service DNS en tant que root, il a la capacité de compromettre l'intégrité et la disponibilité du système DNS.
+- **ID Spoofing** : L'usurpation d'identité (ID spoofing)  permet à un attaquant de se faire passer pour un serveur DNS légitime.
+- **Cache Poisoning** : Cela consiste à introduire des enregistrements DNS falsifiés dans le cache d'un serveur DNS.
+
+### 2.4.4 WEB
+- **Dénie de Service (DDOS)** : C'est une attaque par déni de service qui à pour but de rendre indisponible un service en noyant la cible de requêtes.
+- **Accès au service en tant que root** : Si un utilisateur malveillant parvient à accéder au server NGINX en tant que root, il a la capacité de compromettre l'intégrité et la disponibilité du service web complet.
+- **Attaque par injection** : Cela consiste à injecter du code malveillant dans les champs de saisie des formulaires ou les paramètres d'URL d'une application web.
+- **Faille cryptographique** : Si nos site web utilise des protocoles de cryptage faibles, cela peut rendre les communications vulnérables à l'interception.
+- **Altération et violation des données** : Si les données stockées sur le serveur web sont compromises, cela peut conduire à la divulgation non autorisée d'informations sensibles.
+- **Injection SQL** : L'injection SQL est une technique utilisée pour exploiter les vulnérabilités des applications web.
+
+### 2.4.5 MAIL
+- **Dénie de Service (DDOS)** : C'est une attaque par déni de service qui à pour but de rendre indisponible un service en noyant la cible de requêtes.
+- **Accès au service en tant que root** : Si un utilisateur malveillant parvient à accéder au service MAIL en tant que root, il a la capacité de compromettre l'intégrité et la disponibilité du système de MAIL.
+- **Faille de confidentialité** : Une faille pareil dans le service de messagerie peut permettre à un attaquant d'accéder, de lire ou de modifier des e-mails sensibles.
+
+### 2.4.6 Autre
+
+   - Les vulnérabilités « zero-day » ne peuvent pas être mis à l’écart pour certain logiciel et services installé, voir même pour le système d’exploitation. Vous pouvez trouver ici une présentation général de ce qu’est une faille « zero-day » : https://www.hpe.com/be/fr/what-is/zero-day-vulnerability.html
+
+# 3. Analyse des risque 
+
+## 3.1 VPS
+
+| Menace                     | Probabilité | Impact | Estimation du risque | Contre-mesure              |
+|:--------------------------:|:-----------:|:------:|:--------------------:|:--------------------------:|
+| Dénie de Service (DDOS)    | Fort        | Fort   | Elevé                | DRP (5.)                   |
+| Brutforce                  | Fort        | Fort   | Elevé                | FAIL2BAN                   |
+| intégrité des hotes        | Faible      | Fort   | Elevé                | Fire-Wall, clée RSA, changement port SSH désactivation du root et création d'utilisateurs à faible privilèges |
+
+
+
+
+
+## 3.2 DNS
+
+| Menace                     | Probabilité | Impact | Estimation du risque | Contre-mesure              |
+|:--------------------------:|:-----------:|:------:|:--------------------:|:--------------------------:|
+| Accès au service en tant que root      | Moyenne     | Fort   | Elevé  | gestion des accès grâce à la sécurisation du vps |
+| ID spoofing                | Faible      | Fort   | Moyen                | DNSSEC                     |
+| Cache Poisoning            | Faible      | Fort   | Moyen                | DNSSEC                     |
+| Dénie de Service (DDOS)    | Moyenne     | Fort   | Elevé                | DRP (5.)                   |
+
+## 3.3 WEB
+
+| Menace                                 | Probabilité | Impact | Estimation du risque | Contre-mesure                                            |
+|:--------------------------------------:|:-----------:|--------|:--------------------:|:--------------------------------------------------------:|
+| Dénie de Service (DDOS)                | Moyenne     | Fort   | Elevé                | DRP (5.)                                                 |
+| Accès au service en tant que root      | faible      | Fort   | Moyen                | Isolation du service et filtrage d'accès et gestion des accès grâce à la sécurisation du vps |
+| Attaque par injection                  | Faible      | Fort   | Moyen                | Sécurisation des champs inputs et requête paramètre      |
+| faille cryptographique                 | Moyen       | Moyen  | Moyen                | Mise en place de https                                   |
+| Altération et violation des données    | Moyen       | Moyen  | Moyen                |Isolation de l'accès à la base de données et limitation des privilèges de l'utilisateur|
+| Injection SQL                          | Fort        | Faible (pas de données sensibles)| Moyen | Utilisation de requêtes paramétrées et contrôles d'entrée |
+
+
+## 3.4 MAIL
+
+| Menace                                 | Probabilité | Impact | Estimation du risque | Contre-mesure                                             |
+|:--------------------------------------:|:-----------:|:------:|:--------------------:|:---------------------------------------------------------:|
+| Dénie de Service (DDOS)                | Moyenne     | Fort   | Elevé                |DRP (5.)                                                   |
+| Accès au service en tant que root      | Moyenne     | Fort   | Elevé                | gestion des accès grâce à la sécurisation du vps          |
+| Faille de confidentialité              | Moyenne     | Moyen  | Moyen                | Mise en place de TLS pour SMTP et IMAP                    |                                          |
+| Intégrité des données                  | Haute       | Fort   | Elevé                | TLS, signature DKIM, et SPF (mécanisme de ad-hoc)                               |
+| Spam                                   | Haute       | Fort   | Très élevé           | DMARC et SpamAssassin                                     |
+
+# 4.Contre-mesures 
+
+## 4.1 Personnes :
+   - Former les utilisateurs du vps à reconnaître et à réagir aux risques les plus critiques, tels que la perte physique du VPS et les vulnérabilités du serveur de messagerie, en insistant sur les procédures d'urgence et les meilleures pratiques de sécurité.
+
+## 4.2 Éléments physiques :
+   - faire en sorte que l'endroit où est hébergé les vps soit un lieu sécurisé tel que chez OVH où est logé nos servers actuellemnt.
+
+## 4.3 Éléments informatiques :
+
+### VPS :
+
+   - Configuration d'un pare-feu grâce à ´ufw´ est la première étape permettant de garantir le contrôle d'accès des vps
+   - Désactivation du mot de passe pour se connecter et mise en place de l'authentification par clé RSA  pour SSH permet lui aussi de garantir le contrôle d'accès aux vps
+   - `Fail2Ban` a été installé comme mesure de prévention des attaques par brute force
+   - Nous avons changé le port par défaut de connection avec `SSH` pour éviter d'être trop spamer par les tentative de connection
+   - L'utilisateur root a été désactivé et de nouveaux utilisateurs ont été créés à plus faible privilèges pour garantir la sécurité des service en cas d'intrusion dans les vps.
+
+### DNS :
+
+   - Mise en place du `DNSSEC` (cryptographie asymétrique) pour renforcer la sécurité des résolutions DNS. Cela protège directement de l' `ID Spoofing` et du `Cache Poisoning`
+
+### NGINX :  
+
+   - Toutes les requêtes sur le port 80 sont redirigées vers le port 443 pour garantirLa sécurisation des communications via HTTPS
+   - Le site web est certifié HTTPS grâce à `Let's Encrypt`, certifiant également le nom de domaine.
+
+### MARIADB :
+   
+   - un sous-réseau distinct a été créé pour que seul le serveur PHP puisse accéder à la base de données (cela permet l'isolation des service), empêchant ainsi Nginx d'y accéder directement à la base de données, protégeant des potentiel injections SQL
+   - Le php permet de se connecter non pas au root, mais seulement à un utilisateur qui n'a les droit que pour lire la base de donnée, assurant la sécurité des données
+   - Mise en place d'une backup de la base de donnée en cas de perte de données massive
+
+### MAIL : 
+
+   - Pour le serveur de messagerie, `SpamAssassin` a été activé pour éviter tout type de spam
+   - Let's Encrypt a été configuré dans le fichier .env	pour permettant donc d'utiliser le protocole de cryptographie asymétrique `TLS ` pour `IMAP` et `SMTP`
+   - Les signatures `DKIM` ont été mise place permettant de garantir l'intégrité de données et l'authentification du domaine d'envoie
+   - Implémentation de `SPF` qui est une autre façon d'authentifier le domaine d'envoie pour éviter d'être black-lister par d'autre serveur mail
+   - `DMARC ` à été intégrer dans le DNS pour publier notre politique de gestion des mail
+   - Mise en place des logs pour le server
+
+# 5. Maintenance à long terme :
+
+  - Mise en place de mise à jour régulière
+
+ - Mise en place d'un CDN ou d'un service anti-DDoS tel que Cloudflare
+
+  - Revoir régulièrement les politiques de sécurité
+  
+  - Vérifier que le renouvellement des certificats par let's Encrypte ce fait bien régulièrement
+
+### Disaster Recovery Plan (DRP) grâce à de la high availability et high scalability:
+
+  * mise en place redondance des infrastructures
+  * mise en place du load balancing
+
+  - Tester tout les 3 mois environ le `DRP`

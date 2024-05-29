@@ -150,7 +150,9 @@ Le serveur utilisé, étant externe, rend le communication dépendant d’intern
 * S'assurer de disposer d'un agenda et d'un historique/logs aux niveau du VPS et mêmes des centenaires.
 
 ## 4.2 Éléments physiques :
-   - faire en sorte que l'endroit où est hébergé les vps soit un lieu sécurisé tel que chez OVH où est logé nos servers actuellemnt.
+* faire en sorte que l'endroit où est hébergé les vps soit un lieu sécurisé tel que chez OVH où est logé nos servers actuellemnt.
+
+* Se doter d'un VPS avec les composants les plus modernes possibles.
 
 ## 4.3 Éléments informatiques :
 

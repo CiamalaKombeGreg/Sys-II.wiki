@@ -1,6 +1,6 @@
 # 1. Identification des biens à protéger
 
-![netPNG](https://github.com/CiamalaKombeGreg/Sys-II/assets/115943634/e723e17f-f289-4352-a2e6-1988f264c3b5)
+![Blank diagram](https://github.com/CiamalaKombeGreg/Sys-II/assets/92528653/7f204a77-bb84-4535-a981-c2b9ecea50ae)
 
 ## 1.1 Schéma :
 

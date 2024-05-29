@@ -88,6 +88,7 @@ Le serveur utilisé, étant externe, rend le communication dépendant d’intern
 - **Dénie de Service (DDOS)** : C'est une attaque par déni de service qui à pour but de rendre indisponible un service en noyant la cible de requêtes.
 - **Accès au service en tant que root** : Si un utilisateur malveillant parvient à accéder au service MAIL en tant que root, il a la capacité de compromettre l'intégrité et la disponibilité du système de MAIL.
 - **Faille de confidentialité** : Une faille pareil dans le service de messagerie peut permettre à un attaquant d'accéder, de lire ou de modifier des e-mails sensibles.
+- **Mail Bombing** : Reprend le principe du DDOS. Un destinataire est bombarder de mails indésirables qui sature la boite mail de ce dernier et lui empêche de pouvoir s'y connecter, entre temps, elle permet aussi d'atteindre les fournisseurs d'accès et serveur de messageries eux-mêmes ralentissant leur traitement des données.
 
 ### 2.4.6 Autre
 

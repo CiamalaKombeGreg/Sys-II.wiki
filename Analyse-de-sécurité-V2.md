@@ -138,7 +138,7 @@ Le serveur utilisé, étant externe, rend le communication dépendant d’intern
 | Accès au service en tant que root      | Moyenne     | Fort   | Elevé                | gestion des accès grâce à la sécurisation du vps          |
 | Faille de confidentialité              | Moyenne     | Moyen  | Moyen                | Mise en place de TLS pour SMTP et IMAP                    |                                          |
 | Intégrité des données                  | Haute       | Fort   | Elevé                | TLS, signature DKIM, et SPF (mécanisme de ad-hoc)                               |
-| Spam                                   | Haute       | Fort   | Très élevé           | DMARC et SpamAssassin                                     |
+| Spam / Mail bombing                                  | Haute       | Fort   | Très élevé           | DMARC et SpamAssassin                                     |
 
 # 4.Contre-mesures 
 

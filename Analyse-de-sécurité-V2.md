@@ -14,7 +14,9 @@ En rouge vous pouvez voir chacun des ports publié pour chacun des containeurs.
 
 ### Subnet
 
-Vous remarquerez qu'en rose nous avons des subnet nommés. Chaque containeur docker  à son propre subnet pour une raison d'isolation, mais grâce à un fichier docker-compose.yml nous avons pu créer les subnets `DB` pour la database et `NET` pour le server web. Pour qu'il puissent communiqué nous avons  placer un containeur PHP se trouvant dans les deux subnets permettant de communiquer à la database tout en la gardant isolé de façon sécurisé.
+Pour une raison d'isolation et de sécurité, des sous-réseaux ont été configuré via l'utilisation d'un docker compose pour pouvoir séparés les containers entre eux. Cela peut se faire quand l'on se rend compte de l'inutilité de relié la base de donnée au **serveur NGINX** car les donnée sont pris en compte et géré par le **seveur PHP** entre les deux.
+
+On utilise donc ici, deux sous-réseuaux qui sont le sous-réseau du NET prenant en compte le serveur NGINX et PHP et le sous-réseaux isolée de la DB, ne comprenant que le **serveur PHP** et **la base de donnée Maria DB**.
 
 ## 1.2 Serveur VPS :
 

@@ -6,11 +6,11 @@
 
 ### FireWall
 
-Nous avons placer un firewall avec `ufw` dans notre dans notre vps ne laissant passé que le port `49153` permettant de connecter en SSH depuis un utilisateur à distance à l'adresse IP de notre machine `54.37.8.12`
+Nous avons placer un firewall avec `ufw` dans notre dans notre vps ne laissant passé que le port `49153` permettant de connecter en SSH depuis un utilisateur à distance à l'adresse IP de notre machine `54.37.8.12`.
 
 ### Ports publique
 
-En rouge vous pouvez voir chacun des ports publié pour chacun des containeurs
+En rouge vous pouvez voir chacun des ports publié pour chacun des containeurs.
 
 ### Subnet
 

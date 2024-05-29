@@ -33,7 +33,9 @@ Chaque conteneur Docker représente un bien à protéger :
 
 ## 1.4 Données :
 
-Les données stockées dans la base de données ainsi que les e-mails et les informations de configuration du serveur de messagerie sont des biens critiques à protéger.
+Des données critiques et confidentielles peuvent être retrouver notamment dans la **base de donnée** et le **serveur mail**. Cela peut aller de donnée personnelles à des configurations importantes qui doivent impérativement être protégé.
+
+Des dispositifs peuvent être mise en place pour empêcher l'accès d'utilisateurs suspect à certains centenaires, par exemple, désactiver l'utilisateur _Root_ de la base de donnée et configurer un mot de passe fort.
 
 ## 1.5 Réseaux Docker :
 
@@ -43,7 +45,7 @@ Les réseaux Docker, comme ceux séparant Nginx, PHP et la base de données, doi
 
 ## 2.1 Versions des logiciels :
 
-Les images utilisées pour les conteneurs sont toutes les dernières versions disponibles, ce qui est en soi une bonne pratique de sécurité. Cependant, il est important de notifier que l'image du serveur DNS n'est pas la dernière disponible, ce qui peut présenter des risques de sécurité.
+Les images utilisées pour les conteneurs sont toutes les dernières versions disponibles, ce qui est en soi une bonne pratique de sécurité. Cependant, il est important de notifier que l'image du serveur DNS n'est pas la dernière disponible, ce qui peut présenter des risques de sécurité. Cela vient du fait que les dernières versions peuvent présenter un danger majeur et présent à cause de potentielle faille, **elle sont en théorie plus exposé et moins stable.**
 
 ## 2.3 Derniers rapports de sécurité des images :
 
@@ -72,6 +74,7 @@ Le serveur utilisé, étant externe, rend le communication dépendant d’intern
 - **Accès au service en tant que root** : Si un utilisateur malveillant parvient à accéder au service DNS en tant que root, il a la capacité de compromettre l'intégrité et la disponibilité du système DNS.
 - **ID Spoofing** : L'usurpation d'identité (ID spoofing)  permet à un attaquant de se faire passer pour un serveur DNS légitime.
 - **Cache Poisoning** : Cela consiste à introduire des enregistrements DNS falsifiés dans le cache d'un serveur DNS.
+- **Tunnelling DNS** : Les attaquants se servent ici du traffic DNS pour établir des communications avec des machines infestées derrières le firewall.
 
 ### 2.4.4 WEB
 - **Dénie de Service (DDOS)** : C'est une attaque par déni de service qui à pour but de rendre indisponible un service en noyant la cible de requêtes.

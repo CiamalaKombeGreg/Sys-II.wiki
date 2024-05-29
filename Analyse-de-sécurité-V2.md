@@ -1,10 +1,8 @@
 # 1. Identification des biens à protéger
 
-![Blank diagram](https://github.com/CiamalaKombeGreg/Sys-II/assets/92528653/7f204a77-bb84-4535-a981-c2b9ecea50ae)
-
 ## 1.1 Schéma :
 
-Ci-dessus vous pouvez voir le schéma de notre infrastructure.
+![Blank diagram](https://github.com/CiamalaKombeGreg/Sys-II/assets/92528653/7f204a77-bb84-4535-a981-c2b9ecea50ae)
 
 ### FireWall
 

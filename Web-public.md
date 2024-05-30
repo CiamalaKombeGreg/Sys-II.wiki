@@ -45,7 +45,14 @@ GRANT SELECT ON `woodytoys`.* TO 'wt-user'@'php';
 dans votre scripte php modifier l'utilisateur root qui se connecte par le nouvelle utilisateur
 ensuite modifier bien votre docker compose pour que séparer votre nginx de votre db en deux network docker nommés et dans les deux réseaux doit se trouver le container php.
 
+![image](https://github.com/CiamalaKombeGreg/Sys-II/assets/115943634/6e775960-4bb4-453c-b322-fc464b575eed)
+
+
 ATTENTION n'oublier pas de changer dans le code php l'ip du container web et dans nginx.conf l'ip du container php
+
+![image](https://github.com/CiamalaKombeGreg/Sys-II/assets/115943634/5af15b4f-d80b-46f5-80a6-035eee6ee67e)
+![image](https://github.com/CiamalaKombeGreg/Sys-II/assets/115943634/42e41a0a-0c17-49a5-a272-8c0140db35ff)
+
 
 ## Etape 4 certification ssl
 

@@ -55,3 +55,6 @@ ATTENTION n'oublier pas de changer dans le code php l'ip du container web et dan
 4. Mettre le token avec le record txt dans le dns `_acme-challenge.l1-7.ephec-ti.be. IN TXT "<TOKEN>"` 
 5. N'oubliez pas d'incrémenter le sérial et relancer le dns avec `docker restart`.
 6. Ouvrez le port 443 en publique et vérifié que la redirection du port 80 vers le 443 est bien configurer dans votre nginx.conf (´nginx -t´ pour vérifier si la config est correct).
+
+![image](https://github.com/CiamalaKombeGreg/Sys-II/assets/115943634/1ac34760-9cdd-4148-823c-973208f97dfc)
+

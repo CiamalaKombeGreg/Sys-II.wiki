@@ -51,6 +51,7 @@ ensuite modifier bien votre docker compose pour que séparer votre nginx de votr
 ATTENTION n'oublier pas de changer dans le code php l'ip du container web et dans nginx.conf l'ip du container php
 
 ![image](https://github.com/CiamalaKombeGreg/Sys-II/assets/115943634/5af15b4f-d80b-46f5-80a6-035eee6ee67e)
+
 ![image](https://github.com/CiamalaKombeGreg/Sys-II/assets/115943634/42e41a0a-0c17-49a5-a272-8c0140db35ff)
 
 
